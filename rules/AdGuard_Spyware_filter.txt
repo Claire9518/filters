@@ -574,6 +574,8 @@ biteki.com#$?#.slick-slide > div[id] + script:upward(1) { remove: true; }
 !
 ! NOTE: Regular rules
 !
+||bids.ws^
+||pv-track.venatus.com^
 ||cdn.diginetica.net^
 ||adcanvas.com^$third-party
 ||clerk-telemetry.com^
@@ -117553,7 +117555,6 @@ biteki.com#$?#.slick-slide > div[id] + script:upward(1) { remove: true; }
 ||api.lingx.top^
 ||app.analyzza.com^
 ||app.cdnproxy1.top^
-||app.heartbeat.chat^
 ||app.ownmailserver.com^
 ||app.tandra.uk^
 ||app.telledit.com^
@@ -489439,6 +489440,7 @@ zy4jviawqldmteoh.view.s11.sfmc-osl.com$image
 !+ NOT_OPTIMIZED
 /.well-known/private-click-measurement
 !
+/wp-json/mc-jtt/v1/o|
 /api/viewcontent.php?
 /.well-known/shopify/fec/produce
 /e/*^ip=*^beacon=
@@ -490294,6 +490296,18 @@ naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '38
 !
 ! NOTE: Specific rules
 !
+||southwindairlines.com/*/App.DTO.Telemetry.
+||edreams.com.tr/marketing-channel/v*/track|
+||edreams.com.tr/frontend-home/service/jslogger/log|
+||imeicheck.com/front/js/analytics-core.min.js
+||stuff.co.nz/otel/
+||backend.alia-prod.com/launcher/events/
+||otel-collector.lo.lenta.tech^
+friday.kodansha.co.jp###main-contents > section[class$="_recommended"]
+||gayxnow.com/player/stats/?embed=
+||gayxnow.com/static/js/vxg-cwv-rum.js
+||polybuzz.ai/api/point/report/v2|
+||epicentrk.ua/0tcl/
 ||api.tally.so/forms/*/events|
 ||tally.so/api/forms/*/events|
 ||static.newsbreak.com/business/tracking/nbpixel.js
@@ -490306,6 +490320,7 @@ naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '38
 ||busbud.com/metrics/
 ||shiftdelete.net/api/olay|
 ||html5.gamedistribution.com/*/gameanalytics.js
+||webtoonguide.com/ko/api-v2/tracking/$xmlhttprequest
 ||pexels.com/*/vendor/snowplow
 ||r34tube.com/clk/c|
 ||wispbyte.com/client/api/analytics/
@@ -497633,6 +497648,8 @@ $cookie=bf_visit
 ! Bad:  ||monerominer.rocks^$third-party (should be in adservers.txt)
 !
 !
+! stuff.co.nz
+||stuff.co.nz^$cookie=deviceuuid
 ! theedgesingapore.com
 ||theedgesingapore.com^$cookie=frontend_id
 ||theedgesingapore.com^$cookie=fb_event_id
@@ -500115,6 +500132,8 @@ d4?appid*type*
 !@@||mc.yandex.ru/metrika/watch.js$domain=
 !
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/248403
+@@||tourism.visitorlando.com^$domain=visitorlando.com
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248544
 @@||g.alicdn.com/AWSC/et/$domain=qianwen.com
 ! https://x.com/KonoTsuranori/status/2126243309400342533
