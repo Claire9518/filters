@@ -3,9 +3,9 @@
 ! Description: 适用于 AdGuard 的去广告合并规则，每 12 个小时更新一次。规则源：360、AdBlocker Ultimate、adbyby、ADgk、AdGuard Annoyances filter、AdGuard Base filter、AdGuard Chinese filter、AdGuard DNS filter、AdGuard Mobile filter、AdGuard Spyware filter、AdGuard TrackParam filter、AdGuard Useful filter、AdRules DNS List、anti-ad-adguard、CJX's Annoyance List、damengzhu、Dandelion Sprout's Anti-Malware List、EasyList、EasyList China、EasyPrivacy、fanboy、GOODBYEADS-blacklist、GOODBYEADS-whitelist、HaGeZi Abused TLDs、HaGeZi Badware Hoster、halflife-list-ad、halflife-list-ad-edentw、halflife-list-ad-pc、hBlock、i dont care about cookies、jiekouAD、Online Malicious URL Blocklist、Perflyst and Dandelion Sprout's Smart-TV Blocklist、Peter Lowe's List、Phishing Army、Phishing URL Blocklist、Scam Blocklist、ShadowWhisperer's Malware List、Stalkerware Indicators List、uBlock₀ filters、xinggsf rule、xinggsf mv、1hosts (Lite)、anti-AD、AWAvenue Ads Rule、hagezi-allowlist、hagezi-anti.piracy、hagezi-gambling、hagezi-multi、hagezi pro plus、Hblock、NEO DEV HOST、OISD Big、SmartTV Blocklist、大圣、1007、1024 hosts、AdAway、ad-wars hosts、Dan Pollock's List、NoCoin Filter List、Peter Lowe's ad host、StevenBlack host + fakenews + gambling + porn、The Big List of Hacked、WindowsSpyBlocker、yhost、yhost-tvbox、YoursList。
 ! Homepage: https://github.com/Claire9518/filters
 ! Source: https://raw.githubusercontent.com/Claire9518/filters/main/rules/adblockfilters.txt
-! Version: 20261206035504
-! Last modified: 2026/12/06 03:55:04
-! Blocked Filters: 626994
+! Version: 20261206134928
+! Last modified: 2026/12/06 13:49:28
+! Blocked Filters: 626991
 !
 ###-CookieConsentContainer
 ###ACCETTA_COOKIES
@@ -62315,6 +62315,7 @@ $~third-party,xmlhttprequest,script,redirect-rule=nooptext,domain=zertalious.xyz
 /dynamicvideoad?
 /dynamicyield/*
 /dynanews/ad-
+/dynatrace.js
 /dynbanner/flash/*
 /dywc.js
 /dywc.js$domain=radioschwaben.de
@@ -134393,6 +134394,7 @@ bunkrsearch.com#%#//scriptlet('trusted-set-local-storage-item', 'app_cookie_cons
 bunkrsearch.com#?#main > div.mx-auto:has(> div[style*="height:"][style*="width:"])
 bunnings.co.nz##.gkDSfm
 bunnings.co.nz,bunnings.com.au##.gAsToc.sc-c292709d-0
+bunnings.co.nz,bunnings.com.au##div > div > .pr-3.bg-layer-neutral
 bunny.net##.bn-cookies-wr
 bunny.net,bazel.build##div[data-testid="consent-banner-root"]
 bunnygo.net##.scupioadslot,#fancybox-wrap,#inline1,#fancybox-overlay,.kiwi-ad-wrapper-728x90
@@ -146072,8 +146074,6 @@ cointelegraph.com#?#li.group-\[\.inline\]\:mb-8:contains(Ad)
 cointelegraph.com#?#li.group-\[\.inline\]\:mb-8:has-text(Ad)
 cointelegraph.com,doodle.com##[class*="ad-slot"]
 cointelegraph.com.br##.bottom-zone
-cointribune.com##.list-single-actions.xl\:w-\[100px\].mt-4.relative
-cointribune.com##.newsletter_bloc
 cointribune.com,elcaribe.com.do,feinschmecker.de,friendsjournal.org,la-croix.com,momentarecovery.com,romesentinel.com,slate.fr,starlocalmedia.com,thedial.world,wfyi.org##.newsletter-block
 coinucid.it###SITE_ROOT ~ div[data-reactid*="siteAspectsContainer"]
 coinunited.io##.download-button-news-border-right
@@ -558700,6 +558700,7 @@ strannikmodz.me##body > div.sp-prompt.sp-modal.show-prompt + div.sp-prompt-backd
 strasbourg-europe.eu##.elementor-popup-modal
 strasbourg.eu,library.olympics.com,bibliotheques.paris.fr#$#.cookies-management { display: none !important; }
 strasbourg.eu,library.olympics.com,bibliotheques.paris.fr#$#.frame-hidden-overflow { overflow: auto !important; }
+stratechery.com##.wp-image-20421
 stratege.ru##.alelt_el_dg_box
 stratege.ru##.alelt_el_social_badge
 stratege.ru##.alelt_el_social_box .alelt_el_social_title:has(+ .alelt_el_social_badge)
@@ -615050,7 +615051,6 @@ zzzyk.com###Tinfo
 ||p-mel.net^$doc
 ||p-pure.jp^$doc
 ||p.a2d.io/plx.js
-||p.alimama.com
 ||p.jwpcdn.com/*/vast.js$app=nl.sanomamedia.android.nu,important
 ||p.jwpcdn.com/*/vast.js$domain=apa.tv,important
 ||p.jwpcdn.com/*/vast.js$domain=gooqlevideo.com
@@ -615495,7 +615495,6 @@ zzzyk.com###Tinfo
 ||perplexity.ai^$removeparam=login-source
 ||personalize-edge.contentstack.com/events
 ||perstago.pro^$third-party
-||pertlouv.com^$popup
 ||pes-serbia.com/prijatelji/zero.png
 ||pes.itv.com/*/post/
 ||petbook.de^$removeparam=cid
@@ -622462,8 +622461,6 @@ zzzyk.com###Tinfo
 ||tubereplay.com^$third-party
 ||tubevintageporn.com/js/775eka341.js
 ||tubevintageporn.com/js/bkcwe.js
-||tubeviral.com/Webservices/jsParseLinks.aspx$script,third-party
-||tubeviral.com/visitScript/$script,third-party
 ||tubi.io/api/v*/ad_override?
 ||tubi.io/datascience/logging?
 ||tubidy.news/cl.js
