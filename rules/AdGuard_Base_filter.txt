@@ -43902,8 +43902,6 @@ kat.*,kickass.*,kickass2.*,kickasstorrents.*,kat2.*,kattracker.*,thekat.*,thekic
 !
 ! vidara, often changed
 [$url=/^https:\/\/[0-9a-z]{5}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?\.[a-z]{3}\/e\/[0-9A-Za-z]{10}[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?[0-9a-z]?/]#%#//scriptlet('prevent-addEventListener', 'click', '/^function\(\)\{const t=Date\.now.+window\.open\(e\.url/')
-! https://github.com/AdguardTeam/AdguardFilters/issues/244659
-amritlink.xyz#%#(()=>{document.addEventListener('click',e=>{const b=e.target.closest('#continueButton, #getFinalLinkBtn');if(b?.getAttribute('href')?.includes('auctionr.org')){e.preventDefault();e.stopPropagation();}},true);new MutationObserver(()=>{['continueButton','getFinalLinkBtn'].forEach(id=>{const b=document.getElementById(id);if(b?.getAttribute('href')?.includes('auctionr.org')){b.setAttribute('href','javascript:void(0);');b.removeAttribute('target');b.removeAttribute('rel');}});}).observe(document,{childList:true,subtree:true});})();
 ! https://github.com/AdguardTeam/AdguardFilters/issues/243741
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248114
 ! Workaround for MV3 extension when scriptlet is injected too late
@@ -48635,7 +48633,7 @@ calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal
 calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal.com,edmontonsun.com,financialpost.com,intelligencer.ca,leaderpost.com,lfpress.com,montrealgazette.com,nationalpost.com,ontariofarmer.com,ottawacitizen.com,ottawasun.com,pembrokeobserver.com,recorder.ca,standard-freeholder.com,thegrowthop.com,theprovince.com,thestarphoenix.com,thewhig.com,timminspress.com,tj.news,torontosun.com,vancouversun.com,windsorstar.com,winnipegsun.com$$script[data-cfasync="false"][nowprocket]
 ! To make it easier to manage the list - reused common rule
 ! "For cases where the script URL is frequently updated, so we don't check the stack trace"
-calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal.com,edmontonsun.com,financialpost.com,intelligencer.ca,leaderpost.com,lfpress.com,montrealgazette.com,nationalpost.com,ontariofarmer.com,ottawacitizen.com,ottawasun.com,pembrokeobserver.com,recorder.ca,standard-freeholder.com,thegrowthop.com,theprovince.com,thestarphoenix.com,thewhig.com,timminspress.com,tj.news,torontosun.com,vancouversun.com,windsorstar.com,winnipegsun.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,l=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},d=new Set,u=/(['"])recovery\1/,f=/(['"])r_\1/,w=/adshield|adsentinel|as_inventory_frame_listener_adder/,g=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,h=e=>{const t=t=>y.apply(y.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;if(y.apply(y.regexTest,w,[e])&&y.apply(y.regexTest,u,[e])&&y.apply(y.regexTest,f,[e]))return"recovery";const r=e=>t(`'${e}'`)||t(`"${e}"`);if(r("sentinel_apply")){const t=y.apply(y.regexExec,g,[e]);if(t){const e=`data-${t[2]}`;return r(e)?e:null}}return null},x=e=>null!==h(e);let _;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=y.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=y.getOwnPropertyDescriptor(e,"buffer").get,n=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;_=(e,a=!1)=>{try{const l="Uint8Array"===y.apply(t,e,[]);if(!l&&!a)return"";const c=l?y.apply(r,e,[]):e;if(y.apply(n,c,[])>0&&(!o||!y.apply(o,c,[])))return y.apply(p,s,[e])}catch{}return""}}else _=()=>"";const $=window.crypto?.subtle;if("function"==typeof $?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);$.digest=new Proxy($.digest,{apply(t,r,n){try{const[t,o]=n;r===$&&"SHA-256"===t&&x(_(o,!0))&&(n[1]=e)}catch{}return y.apply(t,r,n)}})}const k=(e=!1)=>{const t={sdkOnly:e};return y.apply(y.queueMicrotask,window,[()=>d.delete(t)]),d.add(t),t},T=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=y.apply(e,t,r),o=T.get(r[0]);return o&&(T.delete(r[0]),d.has(o)||k(!0)),n}}));const A=(r,n,o,s=!1)=>{let p=!1,l=!1;try{const[r,o]=n,c=o&&"object"==typeof o?y.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof c&&y.apply(y.regexTest,a,[c])&&y.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o&&x(o);p="application/javascript;charset=utf-8"===c&&a;(s?p:a||y.apply(y.every,r,[e=>"string"==typeof e])&&y.apply(y.some,r,[t=>y.apply(y.regexTest,e,[t])])||1===r.length&&"string"!=typeof o&&x(_(o)))&&(n[0]=[p?" ".repeat(o.length):t],l=!0)}}catch(e){}const c=y.construct(r,n,o);if(l)try{const e=k(s);p&&T.set(c,e)}catch(e){}return c},v={construct:A};window.Blob=new Proxy(window.Blob,v);const m=window.HTMLScriptElement,b=window.Element?.prototype.getAttribute,P=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof m))return!1;const o=n&&y.apply(y.regexTest,e,[r]),s=h(r);if(!o&&!s)return!1;const p=e=>y.apply(b,t,[e]),a=p(s||"recovery"),l=p("data-src"),c=p("type");return(a&&l||n&&"recovery"===s&&null===a&&null===l)&&null===p("src")&&(!c||"application/javascript"===c||"text/javascript"===c)};if(m&&b){for(const e of ["textContent","innerText","text"]){let r,n=m.prototype;for(;n&&!(r=y.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:m.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=P(n,o[0],"textContent"===e);s&&(o[0]=t);const p=y.apply(r,n,o);return s&&k(),p}})})}const e=window.Text&&window.CharacterData&&y.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof m)){const e=y.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let l,c=!1;const i=s?a.length:Math.min(1,a.length);for(let r=0;r<i;r++){const n=a[r],o=e&&n instanceof window.Text,i=o?y.apply(e.get,n,[]):n;(o||s)&&P(p,i,!1)&&(o?(l=i,y.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return y.apply(n,p,a);let d;try{d=y.apply(n,p,a)}catch(t){throw s||y.apply(e.set,a[0],[l]),t}return k(),d}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==y.apply(b,t,["aria-hidden"])||null!==y.apply(b,t,["src"])||null!==y.apply(b,t,["srcdoc"])||t.attributes?.length>2)return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];y.apply(y.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>A(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>O(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof m.prototype.append&&(m.prototype.append=n(m.prototype.append,!0))}const O=(e,t,a,l=!1)=>{if(!d.size)return y.apply(e,t,a);const c=d.values().next().value;d.delete(c);try{const[e,t]=a,i="number"==typeof t,d=i&&t>=4900&&t<5100,u=i&&t>=5300&&t<5900,f=u||i&&t>=4100&&t<4700;if((u||!l&&!c.sdkOnly)&&(f||d||i&&t>=3200&&t<3800)){const t="function"==typeof e?y.apply(y.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&y.apply(y.regexTest,p,[t]):y.apply(y.includes,t,["new Error"]))||!u&&"function"==typeof e&&(d&&(e=>{const t=y.apply(y.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||y.apply(y.regexTest,r,[t])||y.apply(y.regexTest,n,[t])||y.apply(y.regexTest,o,[t])))&&(a[0]=()=>{})}}catch(e){}return y.apply(e,t,a)},j={apply:O};window.setTimeout=new Proxy(window.setTimeout,j);const D={apply:(e,t,r)=>{try{"function"==typeof r[0]&&y.isArray(t)&&t.length===i.length&&y.apply(y.every,i,[(e,r)=>t[r]===e])&&(t=y.apply(y.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return y.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,D);const C={apply(e,r,n){const o=y.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>y.apply(y.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=y.apply(y.regexExec,c,[o]);if(n&&r())return n[1];if(!y.apply(y.regexTest,l,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,C)})();
+calgaryherald.com,calgarysun.com,canada.com,canoe.com,driving.ca,edmontonjournal.com,edmontonsun.com,financialpost.com,intelligencer.ca,leaderpost.com,lfpress.com,montrealgazette.com,nationalpost.com,ontariofarmer.com,ottawacitizen.com,ottawasun.com,pembrokeobserver.com,recorder.ca,standard-freeholder.com,thegrowthop.com,theprovince.com,thestarphoenix.com,thewhig.com,timminspress.com,tj.news,torontosun.com,vancouversun.com,windsorstar.com,winnipegsun.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,c=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},d=new Set,u=/(['"])recovery\1/,w=/(['"])r_\1/,f=(()=>{const e="[A-Za-z_$][\\w$]*",t=`(?=(?:[^)]*?(?:\\[|\\() (?<decoder>${e}) \\()?)`,r="(?=[A-Za-z_$])\\k<decoder> \\( (?:0[xX][a-fA-F0-9]+|\\d+) \\)",n=e=>`(?:\\. ${e}|\\[ ${r} \\])`,o=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${r})`},s=o(1),p=o(0),a=`\\[ ${s} , \\k<token> \\] ${n("join")} \\( ${p} \\)`,c=`${s} ${n("concat")} \\( \\k<token> \\)`,l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${t} ${n("postMessage")}\n            \\( (?:${a}|${c}) , (?:"\\*"|'\\*') \\)`;return new RegExp(l.replace(/\s+/g,"\\s*"))})(),g=/adshield|adsentinel|as_inventory_frame_listener_adder/,$=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,x=e=>{const t=t=>y.apply(y.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(y.apply(y.regexTest,g,[e])&&y.apply(y.regexTest,u,[e])&&(y.apply(y.regexTest,w,[e])||y.apply(y.regexTest,f,[e])))return"recovery";if(r("sentinel_apply")){const t=y.apply(y.regexExec,$,[e]);if(t){const e=`data-${t[2]}`;return r(e)?e:null}}return null},h=e=>null!==x(e);let _;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=y.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=y.getOwnPropertyDescriptor(e,"buffer").get,n=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;_=(e,a=!1)=>{try{const c="Uint8Array"===y.apply(t,e,[]);if(!c&&!a)return"";const l=c?y.apply(r,e,[]):e;if(y.apply(n,l,[])>0&&(!o||!y.apply(o,l,[])))return y.apply(p,s,[e])}catch{}return""}}else _=()=>"";const k=window.crypto?.subtle;if("function"==typeof k?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);k.digest=new Proxy(k.digest,{apply(t,r,n){try{const[t,o]=n;r===k&&"SHA-256"===t&&h(_(o,!0))&&(n[1]=e)}catch{}return y.apply(t,r,n)}})}const A=(e=!1)=>{const t={sdkOnly:e};return y.apply(y.queueMicrotask,window,[()=>d.delete(t)]),d.add(t),t},T=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=y.apply(e,t,r),o=T.get(r[0]);return o&&(T.delete(r[0]),d.has(o)||A(!0)),n}}));const v=(r,n,o,s=!1)=>{let p=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?y.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&y.apply(y.regexTest,a,[l])&&y.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o&&h(o);p="application/javascript;charset=utf-8"===l&&a;(s?p:a||y.apply(y.every,r,[e=>"string"==typeof e])&&y.apply(y.some,r,[t=>y.apply(y.regexTest,e,[t])])||1===r.length&&"string"!=typeof o&&h(_(o)))&&(n[0]=[p?" ".repeat(o.length):t],c=!0)}}catch(e){}const l=y.construct(r,n,o);if(c)try{const e=A(s);p&&T.set(l,e)}catch(e){}return l},m={construct:v};window.Blob=new Proxy(window.Blob,m);const b=window.HTMLScriptElement,P=window.Element?.prototype.getAttribute,O=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof b))return!1;const o=n&&y.apply(y.regexTest,e,[r]),s=x(r);if(!o&&!s)return!1;const p=e=>y.apply(P,t,[e]),a=p(s||"recovery"),c=p("data-src"),l=p("type");return(a&&c||n&&"recovery"===s&&null===a&&null===c)&&null===p("src")&&(!l||"application/javascript"===l||"text/javascript"===l)};if(b&&P){for(const e of ["textContent","innerText","text"]){let r,n=b.prototype;for(;n&&!(r=y.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:b.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=O(n,o[0],"textContent"===e);s&&(o[0]=t);const p=y.apply(r,n,o);return s&&A(),p}})})}const e=window.Text&&window.CharacterData&&y.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof b)){const e=y.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let c,l=!1;const i=s?a.length:Math.min(1,a.length);for(let r=0;r<i;r++){const n=a[r],o=e&&n instanceof window.Text,i=o?y.apply(e.get,n,[]):n;(o||s)&&O(p,i,!1)&&(o?(c=i,y.apply(e.set,n,[t])):a[r]=t,l=!0)}if(!l)return y.apply(n,p,a);let d;try{d=y.apply(n,p,a)}catch(t){throw s||y.apply(e.set,a[0],[c]),t}return A(),d}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==y.apply(P,t,["aria-hidden"])||null!==y.apply(P,t,["src"])||null!==y.apply(P,t,["srcdoc"])||t.attributes?.length>2)return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];y.apply(y.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>v(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>j(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof b.prototype.append&&(b.prototype.append=n(b.prototype.append,!0))}const j=(e,t,a,c=!1)=>{if(!d.size)return y.apply(e,t,a);const l=d.values().next().value;d.delete(l);try{const[e,t]=a,i="number"==typeof t,d=i&&t>=4900&&t<5100,u=i&&t>=5300&&t<5900,w=u||i&&t>=4100&&t<4700;if((u||!c&&!l.sdkOnly)&&(w||d||i&&t>=3200&&t<3800)){const t="function"==typeof e?y.apply(y.functionToString,e,[]):"string"==typeof e?e:"";((w?"function"==typeof e&&y.apply(y.regexTest,p,[t]):y.apply(y.includes,t,["new Error"]))||!u&&"function"==typeof e&&(d&&(e=>{const t=y.apply(y.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||y.apply(y.regexTest,r,[t])||y.apply(y.regexTest,n,[t])||y.apply(y.regexTest,o,[t])))&&(a[0]=()=>{})}}catch(e){}return y.apply(e,t,a)},z={apply:j};window.setTimeout=new Proxy(window.setTimeout,z);const D={apply:(e,t,r)=>{try{"function"==typeof r[0]&&y.isArray(t)&&t.length===i.length&&y.apply(y.every,i,[(e,r)=>t[r]===e])&&(t=y.apply(y.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return y.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,D);const E={apply(e,r,n){const o=y.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>y.apply(y.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=y.apply(y.regexExec,l,[o]);if(n&&r())return n[1];if(!y.apply(y.regexTest,c,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,E)})();
 !
 ! https://github.com/AdguardTeam/AdguardFilters/issues/239894
 gamebanana.com,torontosun.com,athlonsports.com,edmontonsun.com,driving.ca,vancouversun.com$$script:contains(window.adshield)
@@ -49028,9 +49026,9 @@ thesaurus.net#%#//scriptlet('prevent-setTimeout', 'loader.min.js')
 mlbpark.donga.com,tweaksforgeeks.com#%#//scriptlet('remove-node-text', 'script', 'KCgpPT57bGV0IGU')
 ! Stylesheet is loaded by html-load.com script, so we need to add it manually
 tenasia.hankyung.com#%#//scriptlet('trusted-create-element', 'head', 'link', 'rel="stylesheet" https://hkstatic.hankyung.com/css/rel/tenasia/w/common.css"')
-homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,c=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,f=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},w=/(['"])recovery\1/,g=/(['"])r_\1/,h=/adshield|adsentinel|as_inventory_frame_listener_adder/,x=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,_=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;if(d.apply(d.regexTest,h,[e])&&d.apply(d.regexTest,w,[e])&&d.apply(d.regexTest,g,[e]))return"recovery";const r=e=>t(`'${e}'`)||t(`"${e}"`);if(r("sentinel_apply")){const t=d.apply(d.regexExec,x,[e]);if(t){const e=`data-${t[2]}`;return r(e)?e:null}}return null},$=e=>null!==_(e);let m;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;m=(e,a=!1)=>{try{const c="Uint8Array"===d.apply(t,e,[]);if(!c&&!a)return"";const l=c?d.apply(r,e,[]):e;if(d.apply(n,l,[])>0&&(!o||!d.apply(o,l,[])))return d.apply(p,s,[e])}catch{}return""}}else m=()=>"";const k=window.crypto?.subtle;if("function"==typeof k?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);k.digest=new Proxy(k.digest,{apply(t,r,n){try{const[t,o]=n;r===k&&"SHA-256"===t&&f()&&$(m(o,!0))&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const v=(e=!1)=>{const t={sdkOnly:e};return d.apply(d.queueMicrotask,window,[()=>u.delete(t)]),u.add(t),t},T=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=T.get(r[0]);return o&&(T.delete(r[0]),u.has(o)||v(!0)),n}}));const A=(r,n,o,s=!1)=>{let p=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o&&$(o);p="application/javascript;charset=utf-8"===l&&a;(s?p:a||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])])||1===r.length&&"string"!=typeof o&&$(m(o)))&&f()&&(n[0]=[p?" ".repeat(o.length):t],c=!0)}}catch(e){}const l=d.construct(r,n,o);if(c)try{const e=v(s);p&&T.set(l,e)}catch(e){}return l},b={construct:A};window.Blob=new Proxy(window.Blob,b);const j=window.HTMLScriptElement,P=window.Element?.prototype.getAttribute,O=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof j))return!1;const o=n&&d.apply(d.regexTest,e,[r]),s=_(r);if(!o&&!s)return!1;const p=e=>d.apply(P,t,[e]),a=p(s||"recovery"),c=p("data-src"),l=p("type");return(a&&c||n&&"recovery"===s&&null===a&&null===c)&&null===p("src")&&(!l||"application/javascript"===l||"text/javascript"===l)&&f()};if(j&&P){for(const e of ["textContent","innerText","text"]){let r,n=j.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:j.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=O(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&v(),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof j)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let c,l=!1;const i=s?a.length:Math.min(1,a.length);for(let r=0;r<i;r++){const n=a[r],o=e&&n instanceof window.Text,i=o?d.apply(e.get,n,[]):n;(o||s)&&O(p,i,!1)&&(o?(c=i,d.apply(e.set,n,[t])):a[r]=t,l=!0)}if(!l)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[c]),t}return v(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(P,t,["aria-hidden"])||null!==d.apply(P,t,["src"])||null!==d.apply(P,t,["srcdoc"])||t.attributes?.length>2||!f())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>A(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>D(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof j.prototype.append&&(j.prototype.append=n(j.prototype.append,!0))}const D=(e,t,a,c=!1)=>{if(!u.size)return d.apply(e,t,a);const l=u.values().next().value;u.delete(l);try{const[e,t]=a,i="number"==typeof t,y=i&&t>=4900&&t<5100,u=i&&t>=5300&&t<5900,w=u||i&&t>=4100&&t<4700;if((u||!c&&!l.sdkOnly)&&(w||y||i&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((w?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&f()&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},E={apply:D};window.setTimeout=new Proxy(window.setTimeout,E);const C={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===i.length&&d.apply(d.every,i,[(e,r)=>t[r]===e])&&f()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,C);const z={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,l,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,c,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,z)})();
+homebuilding.co.uk,petsradar.com,golfmonthly.com,horseandhound.co.uk,birminghammail.co.uk,eatingwell.com,allrecipes.com,skyscrapercity.com,walesonline.co.uk,musicradar.com,oricon.co.jp,express.co.uk,leeds-live.co.uk,keizai.biz,imore.com,blog.esuteru.com,footballchannel.jp,aternos.org,standard.co.uk,getnews.jp,reuters.com,laptopmag.com,theweek.com,tvtechnology.com,freemcserver.net,merkur.de,looopings.nl,mirror.co.uk,zekamashi.net,sotolover.com,auto-swiat.pl,otonanswer.jp,saita-puls.com,harpersbazaar.fr,uppercutmma.com,gamesider.com,webcartop.jp,fr12.nl,nikkansports.com,f150lightningforum.com,yorkshireeveningpost.co.uk,lasisa.net,onlineradiobox.com,jikayosha.jp,gamebanana.com,weerplaza.nl,coolmathgames.com,cardcluster.com,tbsradio.jp,mopo.de,kurashiru.com,advnture.com,voici.fr,androidcentral.com,rainbowplantlife.com,cinemablend.com,creativebloq.com,cyclingnews.com,cyclingweekly.com,decanter.com,digitalcameraworld.com,fourfourtwo.com,guitarworld.com,homesandgardens.com,idealhome.co.uk,kiplinger.com,livingetc.com,loudersound.com,marieclaire.co.uk,marieclaire.com,moneyweek.com,space.com,t3.com,theweek.co.uk,tomsguide.com,wallpaper.com,whathifi.com,whattowatch.com,whowhatwear.com,womanandhome.com,pcgamesn.com,techradar.com,gamesradar.com,tomshardware.com,windowscentral.com,dreadcentral.com,portsmouth.co.uk,chunkbase.com,tacoma4g.com,mavericktruckclub.com,f150gen14.com,4runner6g.com,lfpress.com,automobile-catalog.com,trafficnews.jp,tvtv.us,taycanforum.com,deltiasgaming.com,broncosportforum.com,all-nationz.com,ontariofarmer.com,247wallst.com,yorkshirepost.co.uk,jlwranglerforums.com,cybertruckownersclub.com,urbandictionary.com,robbreport.com,torontosun.com,saikyo-jump.com,elnacional.cat,parade.com,thestarphoenix.com,athlonsports.com,edmontonsun.com,calgaryherald.com,theprovince.com,notebookcheck.com,notebookcheck.net,notebookcheck.org,notebookcheck.biz,notebookcheck.it,notebookcheck.nl,notebookcheck.pl,notebookcheck.info,notebookcheck-ru.com,notebookcheck-tr.com,notebookcheck.se,notebookcheck-cn.com,notebookcheck-hu.com,driving.ca,vancouversun.com,financialpost.com,followfollow.com,seriouseats.com,alfalfalfa.com,pcguide.com,thingiverse.com,welt.de,edmontonjournal.com,itavisen.no,russianmachineneverbreaks.com,geo.fr,urldecoder.org,base64decode.org,deadline.com,crosswordsolver.com,natalie.mu,daily.co.jp,egitim.net.tr,9gag.com,hb-nippon.com,ukaudiomart.com,windsorstar.com,akinator.com,pons.com,autobild.de,odyclub.com,dict.cc,respublika.lt,si.com,stocktwits.com,zeilen.nl,wielerrevue.nl,speisekarte.de,ldoceonline.com,sankei.com,oxfordlearnersdictionaries.com,dictionary.cambridge.org,nishinippon.co.jp,gamewith.jp,glutenfreeonashoestring.com,subaruforester.org,tsxclub.com,civinfo.com,2coolfishing.com,1911forum.com,stylegirlfriend.com,toyokeizai.net,madaboutfood.co,galonamission.com,iheartnaptime.net,momontimeout.com,31daily.com,easydessertrecipes.com,scribd.com,dessertsonadime.com,skinnytaste.com,thehomesteadinghippy.com,gigafile.nu,trilltrill.jp,intoindiegames.com,liveandletsfly.com,traicy.com,stuckonsweet.com,worldhistory.org,kuruma-news.jp,1lumen.com,bluearchive.gg,ttforum.co.uk,newatlas.com,game8.jp,motorradfrage.net,sportlerfrage.net,finanzfrage.net,reisefrage.net,gesundheitsfrage.net,computerfrage.net,autofrage.net,wholesomeyum.com,gutefrage.net,sportico.com,wwd.com,neoseeker.com,yahoo.com,doviz.com,baseballchannel.jp,programme-tv.net,tz.de,ygosu.com,etoday.co.kr,sportalkorea.com,slashdot.org,dogdrip.net,smsonline.cloud,infinityfree.com#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,c=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y=/html-load\.com|loader\.min\.js|\/recovery(?:-light)?\.js(?:[?#:\s)]|$)|andwonderful\.com\/safe\.min\.js|shieldload\.|:\/\/loader\.|core\.js|\/sdk\.js|\/app\.js|\/main\.js|\/vendor\.js|\/bundle\.js|(?:whoinasmuch|assuredwhoa|contentyet)\.com|\/(?:routes|output|framework|vendors~framework|_vendors-lib\.core|shared)\/.*\.js/,d={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,defineProperty:Object.defineProperty,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},u=new Set,f=()=>{const e=Error;let t,r;try{const r=d.getOwnPropertyDescriptor(e,"stackTraceLimit");r?.writable&&"number"==typeof r.value&&r.value<50&&(t=r,e.stackTraceLimit=50)}catch{}try{r=(new e).stack}catch{return!1}finally{if(t)try{d.defineProperty(e,"stackTraceLimit",t)}catch{}}return"string"==typeof r&&d.apply(d.regexTest,y,[r])},w=/(['"])recovery\1/,g=/(['"])r_\1/,$=(()=>{const e="[A-Za-z_$][\\w$]*",t=`(?=(?:[^)]*?(?:\\[|\\() (?<decoder>${e}) \\()?)`,r="(?=[A-Za-z_$])\\k<decoder> \\( (?:0[xX][a-fA-F0-9]+|\\d+) \\)",n=e=>`(?:\\. ${e}|\\[ ${r} \\])`,o=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${r})`},s=o(1),p=o(0),a=`\\[ ${s} , \\k<token> \\] ${n("join")} \\( ${p} \\)`,c=`${s} ${n("concat")} \\( \\k<token> \\)`,i=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${t} ${n("postMessage")}\n            \\( (?:${a}|${c}) , (?:"\\*"|'\\*') \\)`;return new RegExp(i.replace(/\s+/g,"\\s*"))})(),h=/adshield|adsentinel|as_inventory_frame_listener_adder/,x=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,_=e=>{const t=t=>d.apply(d.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(d.apply(d.regexTest,h,[e])&&d.apply(d.regexTest,w,[e])){if(d.apply(d.regexTest,$,[e]))return{attribute:"recovery",joined:!0};if(d.apply(d.regexTest,g,[e]))return{attribute:"recovery",joined:!1}}if(r("sentinel_apply")){const t=d.apply(d.regexExec,x,[e]);if(t){const e=`data-${t[2]}`;return r(e)?{attribute:e,joined:!1}:null}}return null};let k;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=d.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=d.getOwnPropertyDescriptor(e,"buffer").get,n=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=d.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;k=(e,a=!1)=>{try{const c="Uint8Array"===d.apply(t,e,[]);if(!c&&!a)return"";const i=c?d.apply(r,e,[]):e;if(d.apply(n,i,[])>0&&(!o||!d.apply(o,i,[])))return d.apply(p,s,[e])}catch{}return""}}else k=()=>"";const m=window.crypto?.subtle;if("function"==typeof m?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);m.digest=new Proxy(m.digest,{apply(t,r,n){try{const[t,o]=n,s=r===m&&"SHA-256"===t&&_(k(o,!0));s&&(s.joined||f())&&(n[1]=e)}catch{}return d.apply(t,r,n)}})}const j=(e=!1,t=!1)=>{const r={sdkOnly:e,joined:t};return d.apply(d.queueMicrotask,window,[()=>u.delete(r)]),u.add(r),r},v=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=d.apply(e,t,r),o=v.get(r[0]);return o&&(v.delete(r[0]),u.has(o)||j(!0)),n}}));const T=(r,n,o,s=!1)=>{let p=!1,c=!1,i=!1;try{const[r,o]=n,l=o&&"object"==typeof o?d.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&d.apply(d.regexTest,a,[l])&&d.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o,y=a?_(o):!s&&1===r.length&&_(k(o));i=!a&&y&&y.joined,p=a&&"application/javascript;charset=utf-8"===l&&!!y;(s?p:y||d.apply(d.every,r,[e=>"string"==typeof e])&&d.apply(d.some,r,[t=>d.apply(d.regexTest,e,[t])]))&&(i||f())&&(n[0]=[p?" ".repeat(o.length):t],c=!0)}}catch(e){}const l=d.construct(r,n,o);if(c)try{const e=j(s,i);p&&v.set(l,e)}catch(e){}return l},A={construct:T};window.Blob=new Proxy(window.Blob,A);const b=window.HTMLScriptElement,P=window.Element?.prototype.getAttribute,O=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof b))return null;const o=n&&d.apply(d.regexTest,e,[r]),s=_(r),p=s?.attribute;if(!o&&!p)return null;const a=e=>d.apply(P,t,[e]),c=a(p||"recovery"),i=a("data-src"),l=a("type"),y=n&&"recovery"===p&&null===c&&null===i;if(!y&&(!c||!i)||null!==a("src")||l&&"application/javascript"!==l&&"text/javascript"!==l)return null;const u=y&&s.joined;return u||f()?{joined:u}:null};if(b&&P){for(const e of ["textContent","innerText","text"]){let r,n=b.prototype;for(;n&&!(r=d.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:b.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=O(n,o[0],"textContent"===e);s&&(o[0]=t);const p=d.apply(r,n,o);return s&&j(!1,s.joined),p}})})}const e=window.Text&&window.CharacterData&&d.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof b)){const e=d.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let c,i=!1;const l=s?a.length:Math.min(1,a.length);for(let r=0;r<l;r++){const n=a[r],o=e&&n instanceof window.Text,l=o?d.apply(e.get,n,[]):n;(o||s)&&O(p,l,!1)&&(o?(c=l,d.apply(e.set,n,[t])):a[r]=t,i=!0)}if(!i)return d.apply(n,p,a);let y;try{y=d.apply(n,p,a)}catch(t){throw s||d.apply(e.set,a[0],[c]),t}return j(),y}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==d.apply(P,t,["aria-hidden"])||null!==d.apply(P,t,["src"])||null!==d.apply(P,t,["srcdoc"])||t.attributes?.length>2||!f())return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];d.apply(d.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>T(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>D(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof b.prototype.append&&(b.prototype.append=n(b.prototype.append,!0))}const D=(e,t,a,c=!1)=>{if(!u.size)return d.apply(e,t,a);const i=u.values().next().value;u.delete(i);try{const[e,t]=a,l="number"==typeof t,y=l&&t>=4900&&t<5100,u=l&&t>=5300&&t<5900,w=u||l&&t>=4100&&t<4700;if((u||!c&&!i.sdkOnly)&&(w||y||l&&t>=3200&&t<3800)){const t="function"==typeof e?d.apply(d.functionToString,e,[]):"string"==typeof e?e:"";((w?"function"==typeof e&&d.apply(d.regexTest,p,[t]):d.apply(d.includes,t,["new Error"]))||!u&&"function"==typeof e&&(y&&(e=>{const t=d.apply(d.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||d.apply(d.regexTest,r,[t])||d.apply(d.regexTest,n,[t])||d.apply(d.regexTest,o,[t])))&&(i.joined&&y||f())&&(a[0]=()=>{})}}catch(e){}return d.apply(e,t,a)},E={apply:D};window.setTimeout=new Proxy(window.setTimeout,E);const z={apply:(e,t,r)=>{try{"function"==typeof r[0]&&d.isArray(t)&&t.length===l.length&&d.apply(d.every,l,[(e,r)=>t[r]===e])&&f()&&(t=d.apply(d.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return d.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,z);const C={apply(e,r,n){const o=d.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>d.apply(d.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=d.apply(d.regexExec,i,[o]);if(n&&r())return n[1];if(!d.apply(d.regexTest,c,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,C)})();
 ! For cases where the script URL is frequently updated, so we don't check the stack trace
-index.hr,j-cast.com,futurism.com,infinitybuilds.gg,thenation.com,birminghammail.co.uk,polybuzz.ai,reverso.net,wykop.pl,echo24.de,chamsko.pl,theverge.com,lifeintheuktestweb.co.uk,androidauthority.com,radiojapan.org,people.com,shinden.pl,euronews.com,carsized.com,swedespeed.com,langenscheidt.com,komputerswiat.pl,businessinsider.com.pl,fakt.pl,plejada.pl,medonet.pl,onet.pl,satkurier.pl,minecraftskins.com,myinstants.com,makeitmeme.com,tibiopedia.pl,gazeta.pl,edziecko.pl,sport.pl,moto.pl,plotek.pl,fandom.com,gry-online.pl#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,l=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,c=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},d=new Set,u=/(['"])recovery\1/,f=/(['"])r_\1/,w=/adshield|adsentinel|as_inventory_frame_listener_adder/,g=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,h=e=>{const t=t=>y.apply(y.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;if(y.apply(y.regexTest,w,[e])&&y.apply(y.regexTest,u,[e])&&y.apply(y.regexTest,f,[e]))return"recovery";const r=e=>t(`'${e}'`)||t(`"${e}"`);if(r("sentinel_apply")){const t=y.apply(y.regexExec,g,[e]);if(t){const e=`data-${t[2]}`;return r(e)?e:null}}return null},x=e=>null!==h(e);let _;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=y.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=y.getOwnPropertyDescriptor(e,"buffer").get,n=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;_=(e,a=!1)=>{try{const l="Uint8Array"===y.apply(t,e,[]);if(!l&&!a)return"";const c=l?y.apply(r,e,[]):e;if(y.apply(n,c,[])>0&&(!o||!y.apply(o,c,[])))return y.apply(p,s,[e])}catch{}return""}}else _=()=>"";const $=window.crypto?.subtle;if("function"==typeof $?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);$.digest=new Proxy($.digest,{apply(t,r,n){try{const[t,o]=n;r===$&&"SHA-256"===t&&x(_(o,!0))&&(n[1]=e)}catch{}return y.apply(t,r,n)}})}const k=(e=!1)=>{const t={sdkOnly:e};return y.apply(y.queueMicrotask,window,[()=>d.delete(t)]),d.add(t),t},T=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=y.apply(e,t,r),o=T.get(r[0]);return o&&(T.delete(r[0]),d.has(o)||k(!0)),n}}));const A=(r,n,o,s=!1)=>{let p=!1,l=!1;try{const[r,o]=n,c=o&&"object"==typeof o?y.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof c&&y.apply(y.regexTest,a,[c])&&y.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o&&x(o);p="application/javascript;charset=utf-8"===c&&a;(s?p:a||y.apply(y.every,r,[e=>"string"==typeof e])&&y.apply(y.some,r,[t=>y.apply(y.regexTest,e,[t])])||1===r.length&&"string"!=typeof o&&x(_(o)))&&(n[0]=[p?" ".repeat(o.length):t],l=!0)}}catch(e){}const c=y.construct(r,n,o);if(l)try{const e=k(s);p&&T.set(c,e)}catch(e){}return c},v={construct:A};window.Blob=new Proxy(window.Blob,v);const m=window.HTMLScriptElement,b=window.Element?.prototype.getAttribute,P=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof m))return!1;const o=n&&y.apply(y.regexTest,e,[r]),s=h(r);if(!o&&!s)return!1;const p=e=>y.apply(b,t,[e]),a=p(s||"recovery"),l=p("data-src"),c=p("type");return(a&&l||n&&"recovery"===s&&null===a&&null===l)&&null===p("src")&&(!c||"application/javascript"===c||"text/javascript"===c)};if(m&&b){for(const e of ["textContent","innerText","text"]){let r,n=m.prototype;for(;n&&!(r=y.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:m.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=P(n,o[0],"textContent"===e);s&&(o[0]=t);const p=y.apply(r,n,o);return s&&k(),p}})})}const e=window.Text&&window.CharacterData&&y.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof m)){const e=y.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let l,c=!1;const i=s?a.length:Math.min(1,a.length);for(let r=0;r<i;r++){const n=a[r],o=e&&n instanceof window.Text,i=o?y.apply(e.get,n,[]):n;(o||s)&&P(p,i,!1)&&(o?(l=i,y.apply(e.set,n,[t])):a[r]=t,c=!0)}if(!c)return y.apply(n,p,a);let d;try{d=y.apply(n,p,a)}catch(t){throw s||y.apply(e.set,a[0],[l]),t}return k(),d}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==y.apply(b,t,["aria-hidden"])||null!==y.apply(b,t,["src"])||null!==y.apply(b,t,["srcdoc"])||t.attributes?.length>2)return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];y.apply(y.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>A(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>O(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof m.prototype.append&&(m.prototype.append=n(m.prototype.append,!0))}const O=(e,t,a,l=!1)=>{if(!d.size)return y.apply(e,t,a);const c=d.values().next().value;d.delete(c);try{const[e,t]=a,i="number"==typeof t,d=i&&t>=4900&&t<5100,u=i&&t>=5300&&t<5900,f=u||i&&t>=4100&&t<4700;if((u||!l&&!c.sdkOnly)&&(f||d||i&&t>=3200&&t<3800)){const t="function"==typeof e?y.apply(y.functionToString,e,[]):"string"==typeof e?e:"";((f?"function"==typeof e&&y.apply(y.regexTest,p,[t]):y.apply(y.includes,t,["new Error"]))||!u&&"function"==typeof e&&(d&&(e=>{const t=y.apply(y.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||y.apply(y.regexTest,r,[t])||y.apply(y.regexTest,n,[t])||y.apply(y.regexTest,o,[t])))&&(a[0]=()=>{})}}catch(e){}return y.apply(e,t,a)},j={apply:O};window.setTimeout=new Proxy(window.setTimeout,j);const D={apply:(e,t,r)=>{try{"function"==typeof r[0]&&y.isArray(t)&&t.length===i.length&&y.apply(y.every,i,[(e,r)=>t[r]===e])&&(t=y.apply(y.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return y.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,D);const C={apply(e,r,n){const o=y.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>y.apply(y.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=y.apply(y.regexExec,c,[o]);if(n&&r())return n[1];if(!y.apply(y.regexTest,l,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,C)})();
+index.hr,j-cast.com,futurism.com,infinitybuilds.gg,thenation.com,birminghammail.co.uk,polybuzz.ai,reverso.net,wykop.pl,echo24.de,chamsko.pl,theverge.com,lifeintheuktestweb.co.uk,androidauthority.com,radiojapan.org,people.com,shinden.pl,euronews.com,carsized.com,swedespeed.com,langenscheidt.com,komputerswiat.pl,businessinsider.com.pl,fakt.pl,plejada.pl,medonet.pl,onet.pl,satkurier.pl,minecraftskins.com,myinstants.com,makeitmeme.com,tibiopedia.pl,gazeta.pl,edziecko.pl,sport.pl,moto.pl,plotek.pl,fandom.com,gry-online.pl#%#(()=>{const e=/adshield|adsentinel/,t="(function(){})();",r=/^\(\s*\.\.\.\s*([A-Za-z_$][\w$]*)\s*\)\s*=>\s*[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*\1\s*\)\s*$/,n=/^function\s*\(\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\s*\.\s*apply\s*\(\s*this\s*,\s*arguments\s*\)\s*;?\s*\}$/,o=/^function\s*\(\s*\)\s*\{\s*for\s*\(\s*var\s+([A-Za-z_$][\w$]*)\s*=\s*arguments\s*\.\s*length\s*,\s*([A-Za-z_$][\w$]*)\s*=\s*new\s+Array\s*\(\s*\1\s*\)[^{}]*\breturn\b[^{}]*\.\s*call\s*\(\s*this\s*,\s*\.\.\.\s*\2\s*\)[^{}]*\}$/,s=(()=>{const e="[A-Za-z_$][\\w$]*",t="(?:0[xX][a-fA-F0-9]+|[0-9]+)",r="0(?:[xX]0+)?",n=e=>`\\[ \\k<decode> \\( (?<${e}>${t}) \\) \\]`,o=`^function \\( \\) \\{\n            (?:(?:const|let|var)\\s+(?<alias>${e}) = ${e} ; )?for \\( (?:var|let)\\s+(?<size>${e}) =\n            arguments \\[ (?<decode>${e}) \\( (?<lengthKey>${t}) \\) \\] , (?<copy>${e}) = new\\s+Array \\( \\k<size> \\) ,\n            (?<pos>${e}) = ${r} ; \\k<pos> < \\k<size> ; (?:\\k<pos> \\+\\+|\\+\\+ \\k<pos>) \\)\n            (?:\\{ )?\\k<copy> \\[ \\k<pos> \\] = arguments \\[ \\k<pos> \\](?: ;)?(?: \\})?\n            return\\s+(?<test>${e}) \\( (?<handler>${e}) , (?<fn>${e}) \\)\n            \\? \\k<handler> ${n("call")} \\( this , \\.\\.\\. \\k<copy> \\)\n            : \\k<test> \\( \\k<handler> , (?<str>${e}) \\) \\? window ${n("evaluate")} \\( \\k<handler> \\)\n            : \\k<test> \\( \\k<handler> ${n("event")} , \\k<fn> \\)\n            \\? \\k<handler> ${n("listener")} ${n("listenerCall")} \\( \\k<handler> , \\.\\.\\. \\k<copy> \\)\n            : void\\s+${r}(?: ;)? \\}$`;return new RegExp(o.replace(/\s+/g,"\\s*"))})(),p=/^(?:\(\)=>\{URL\[(\w+)\(0x[\da-f]+\)\]\(\w+\),\w+\(\w+\(\1\(0x[\da-f]+\)\)\);\}|\(\)=>\w+\(\w+\(\w+\(0x[\da-f]+\)\)\))$/,a=/^(?:application|text)\/javascript(?:;\s*charset=utf-8)?$/,c=/^(?:"use strict"|'use strict');\s*\(\(\)\s*=>\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,l=/^([A-Za-z_$][\w$]*\(\s*\)\s*;)\s*\(async(?:\s+function\s*\(\s*\)|\s*\(\s*\)\s*=>)\s*\{[\s\S]*\}\)\(\s*\);?\s*$/,i=["requestAnimationFrame","requestIdleCallback","setInterval","setTimeout"],y={apply:Reflect.apply,construct:Reflect.construct,filter:Array.prototype.filter,every:Array.prototype.every,some:Array.prototype.some,isArray:Array.isArray,getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor,includes:String.prototype.includes,regexTest:RegExp.prototype.test,regexExec:RegExp.prototype.exec,functionToString:Function.prototype.toString,queueMicrotask:window.queueMicrotask},d=new Set,u=/(['"])recovery\1/,w=/(['"])r_\1/,f=(()=>{const e="[A-Za-z_$][\\w$]*",t=`(?=(?:[^)]*?(?:\\[|\\() (?<decoder>${e}) \\()?)`,r="(?=[A-Za-z_$])\\k<decoder> \\( (?:0[xX][a-fA-F0-9]+|\\d+) \\)",n=e=>`(?:\\. ${e}|\\[ ${r} \\])`,o=e=>{const t=`[\\w$-]{${e},8}`;return`(?:"${t}"|'${t}'|${r})`},s=o(1),p=o(0),a=`\\[ ${s} , \\k<token> \\] ${n("join")} \\( ${p} \\)`,c=`${s} ${n("concat")} \\( \\k<token> \\)`,l=`(?:^|[^\\w$.])if \\( (?<token>${e}) \\) window${t} ${n("postMessage")}\n            \\( (?:${a}|${c}) , (?:"\\*"|'\\*') \\)`;return new RegExp(l.replace(/\s+/g,"\\s*"))})(),g=/adshield|adsentinel|as_inventory_frame_listener_adder/,$=/(['"])(__[a-zA-Z0-9_-]+_r)_\1/,x=e=>{const t=t=>y.apply(y.includes,e,[t]);if(!t("currentScript")||!t("postMessage"))return null;const r=e=>t(`'${e}'`)||t(`"${e}"`);if(y.apply(y.regexTest,g,[e])&&y.apply(y.regexTest,u,[e])&&(y.apply(y.regexTest,w,[e])||y.apply(y.regexTest,f,[e])))return"recovery";if(r("sentinel_apply")){const t=y.apply(y.regexExec,$,[e]);if(t){const e=`data-${t[2]}`;return r(e)?e:null}}return null},h=e=>null!==x(e);let _;if(window.TextDecoder){const e=Object.getPrototypeOf(Uint8Array.prototype),t=y.getOwnPropertyDescriptor(e,Symbol.toStringTag).get,r=y.getOwnPropertyDescriptor(e,"buffer").get,n=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"byteLength").get,o=y.getOwnPropertyDescriptor(ArrayBuffer.prototype,"resizable")?.get,s=new TextDecoder("utf-8",{fatal:!0}),p=TextDecoder.prototype.decode;_=(e,a=!1)=>{try{const c="Uint8Array"===y.apply(t,e,[]);if(!c&&!a)return"";const l=c?y.apply(r,e,[]):e;if(y.apply(n,l,[])>0&&(!o||!y.apply(o,l,[])))return y.apply(p,s,[e])}catch{}return""}}else _=()=>"";const k=window.crypto?.subtle;if("function"==typeof k?.digest&&window.TextEncoder&&window.TextDecoder){const e=(new TextEncoder).encode(t);k.digest=new Proxy(k.digest,{apply(t,r,n){try{const[t,o]=n;r===k&&"SHA-256"===t&&h(_(o,!0))&&(n[1]=e)}catch{}return y.apply(t,r,n)}})}const A=(e=!1)=>{const t={sdkOnly:e};return y.apply(y.queueMicrotask,window,[()=>d.delete(t)]),d.add(t),t},T=new WeakMap;"function"==typeof window.URL?.createObjectURL&&(URL.createObjectURL=new Proxy(URL.createObjectURL,{apply(e,t,r){const n=y.apply(e,t,r),o=T.get(r[0]);return o&&(T.delete(r[0]),d.has(o)||A(!0)),n}}));const v=(r,n,o,s=!1)=>{let p=!1,c=!1;try{const[r,o]=n,l=o&&"object"==typeof o?y.getOwnPropertyDescriptor(o,"type")?.value:void 0;if("string"==typeof l&&y.apply(y.regexTest,a,[l])&&y.isArray(r)){const o=1===r.length&&r[0],a="string"==typeof o&&h(o);p="application/javascript;charset=utf-8"===l&&a;(s?p:a||y.apply(y.every,r,[e=>"string"==typeof e])&&y.apply(y.some,r,[t=>y.apply(y.regexTest,e,[t])])||1===r.length&&"string"!=typeof o&&h(_(o)))&&(n[0]=[p?" ".repeat(o.length):t],c=!0)}}catch(e){}const l=y.construct(r,n,o);if(c)try{const e=A(s);p&&T.set(l,e)}catch(e){}return l},m={construct:v};window.Blob=new Proxy(window.Blob,m);const b=window.HTMLScriptElement,P=window.Element?.prototype.getAttribute,O=(t,r,n)=>{if("string"!=typeof r||r.length<8||!(t instanceof b))return!1;const o=n&&y.apply(y.regexTest,e,[r]),s=x(r);if(!o&&!s)return!1;const p=e=>y.apply(P,t,[e]),a=p(s||"recovery"),c=p("data-src"),l=p("type");return(a&&c||n&&"recovery"===s&&null===a&&null===c)&&null===p("src")&&(!l||"application/javascript"===l||"text/javascript"===l)};if(b&&P){for(const e of ["textContent","innerText","text"]){let r,n=b.prototype;for(;n&&!(r=y.getOwnPropertyDescriptor(n,e));)n=Object.getPrototypeOf(n);r?.set&&Object.defineProperty("textContent"===e?n:b.prototype,e,{...r,set:new Proxy(r.set,{apply(r,n,o){const s=O(n,o[0],"textContent"===e);s&&(o[0]=t);const p=y.apply(r,n,o);return s&&A(),p}})})}const e=window.Text&&window.CharacterData&&y.getOwnPropertyDescriptor(CharacterData.prototype,"data"),r=window.HTMLIFrameElement,n=(n,s=!1)=>new Proxy(n,{apply(n,p,a){if(!(p instanceof b)){const e=y.apply(n,p,a);return r&&e instanceof r&&o(p,e),e}let c,l=!1;const i=s?a.length:Math.min(1,a.length);for(let r=0;r<i;r++){const n=a[r],o=e&&n instanceof window.Text,i=o?y.apply(e.get,n,[]):n;(o||s)&&O(p,i,!1)&&(o?(c=i,y.apply(e.set,n,[t])):a[r]=t,l=!0)}if(!l)return y.apply(n,p,a);let d;try{d=y.apply(n,p,a)}catch(t){throw s||y.apply(e.set,a[0],[c]),t}return A(),d}}),o=(e,t)=>{try{if(e!==(document.documentElement||document.head)||"none"!==t.style.display||"true"!==y.apply(P,t,["aria-hidden"])||null!==y.apply(P,t,["src"])||null!==y.apply(P,t,["srcdoc"])||t.attributes?.length>2)return;const r=t.contentWindow;if(!r||r===window||"function"!=typeof r.clearTimeout)return;const o=(e,t,r)=>{const n=e[t];y.apply(y.queueMicrotask,window,[()=>{try{e[t]===r&&(e[t]=n)}catch{}}]),e[t]=r};o(r,"Blob",new Proxy(r.Blob,{construct:(e,t,r)=>v(e,t,r,!0)})),o(r,"setTimeout",new Proxy(r.setTimeout,{apply:(e,t,r)=>j(e,t,r,!0)})),r.Node?.prototype.appendChild&&o(r.Node.prototype,"appendChild",n(r.Node.prototype.appendChild))}catch{}},s=window.Node?.prototype;"function"==typeof s?.appendChild&&(s.appendChild=n(s.appendChild)),"function"==typeof b.prototype.append&&(b.prototype.append=n(b.prototype.append,!0))}const j=(e,t,a,c=!1)=>{if(!d.size)return y.apply(e,t,a);const l=d.values().next().value;d.delete(l);try{const[e,t]=a,i="number"==typeof t,d=i&&t>=4900&&t<5100,u=i&&t>=5300&&t<5900,w=u||i&&t>=4100&&t<4700;if((u||!c&&!l.sdkOnly)&&(w||d||i&&t>=3200&&t<3800)){const t="function"==typeof e?y.apply(y.functionToString,e,[]):"string"==typeof e?e:"";((w?"function"==typeof e&&y.apply(y.regexTest,p,[t]):y.apply(y.includes,t,["new Error"]))||!u&&"function"==typeof e&&(d&&(e=>{const t=y.apply(y.regexExec,s,[e])?.groups;return t&&(!t.alias||t.alias===t.decode)&&t.fn!==t.str&&+t.call===+t.listenerCall&&+t.event===+t.listener&&4===new Set([+t.lengthKey,+t.call,+t.evaluate,+t.event]).size})(t)||y.apply(y.regexTest,r,[t])||y.apply(y.regexTest,n,[t])||y.apply(y.regexTest,o,[t])))&&(a[0]=()=>{})}}catch(e){}return y.apply(e,t,a)},z={apply:j};window.setTimeout=new Proxy(window.setTimeout,z);const D={apply:(e,t,r)=>{try{"function"==typeof r[0]&&y.isArray(t)&&t.length===i.length&&y.apply(y.every,i,[(e,r)=>t[r]===e])&&(t=y.apply(y.filter,t,[e=>"setTimeout"!==e]))}catch(e){}return y.apply(e,t,r)}};window.Array.prototype.filter=new Proxy(window.Array.prototype.filter,D);const E={apply(e,r,n){const o=y.apply(e,r,n);try{if("string"!=typeof o)return o;const e=e=>y.apply(y.includes,o,[e]),r=()=>e("loader_light")&&e("last_bfa_at")&&e("/report?type=")&&e("as_modal_loaded")&&e("close-error-report")&&e("ECDSA")&&e("P-256"),n=y.apply(y.regexExec,l,[o]);if(n&&r())return n[1];if(!y.apply(y.regexTest,c,[o]))return o;if(e("__as_tag2_done")||e("_as_prehooked")||e("_onload2")||e("_onerror2"))return e("__as_tag2_done")&&e("_as_prehooked")&&e("_onload2")&&e("_onerror2")&&e('data-sdk^="pk/"')?"window.__as_tag2_done=true;void 0;":o;if(e('data-sdk^="pk/"')&&e("/recovery-light.js")&&e("/recovery.js")&&e("__as_cbs")&&e("__as_start_recovery")&&e("AdBlock detected")||r())return t}catch(e){}return o}};window.Array.prototype.join=new Proxy(window.Array.prototype.join,E)})();
 ! Workaround also for iOS, where we cannot apply url blocking rule
 ! Related to https://github.com/AdguardTeam/FiltersCompiler/issues/226
 ! After implementation, we could add any rules for AdGuard for iOS only with Advanced Protection
@@ -88767,6 +88765,7 @@ kliuki.bg###container > div[style="float:left;"] > div[style]
 /sponsors/ads/*$image
 /squaread.jpg$image
 /sr/*/SAFEFRAME.html?ule=$subdocument,third-party
+/static/relevantyield/*
 /stickyad.js$script
 /storage/js/videojs.sda.js$script
 /style_ad.css$stylesheet
@@ -103838,8 +103837,10 @@ browsershots.org#@#.advert_area
 ||2ts55ek00.de^
 ||2txogljzhxn496hiz1f7i7.cfd^
 ||2uhxnrj7qreorju4xfq.cfd^
+||2unhqt28xzu2ntoux6qn537e.rest^
 ||2v378cds.xyz^
 ||2v6pb5xbhunnmy8o.cfd^
+||2vllyx1bv5b9toxu4tf3piinbzetpqr6tw9m.rest^
 ||2vwe1wkqlivkj2o.cfd^
 ||2y8mow8wrzgf45m6yo2o5n.cfd^
 ||2yh6rubr2nwkyyrx.cfd^
@@ -104150,6 +104151,7 @@ browsershots.org#@#.advert_area
 ||5advertise.com^
 ||5baab4fde3.com^
 ||5bd3cec305.com^
+||5bgykhcejh4jlipmti187w5u.rest^
 ||5btekl14.de^
 ||5c0ddac6e3.com^
 ||5c536d71ba.com^
@@ -104591,6 +104593,7 @@ browsershots.org#@#.advert_area
 ||9l3s3fnhl.com^
 ||9l5ss9l.de^
 ||9lwl6rsk.xyz^
+||9m7jnifo4c52vx.cfd^
 ||9pmxhcifexr2xruhzi52zt.cfd^
 ||9pub.io^
 ||9qmcggtqywx1krm.cfd^
@@ -105597,6 +105600,7 @@ browsershots.org#@#.advert_area
 ||affiliserve.com^
 ||affinalmutases.cyou^
 ||affirmativebenediction.com^
+||affixeskaibab.cyou^
 ||affixsisel.com^
 ||afflat3a1.com^
 ||afflat3d2.com^
@@ -105643,6 +105647,7 @@ browsershots.org#@#.advert_area
 ||afiliapub.click^
 ||afilliateapp.com^
 ||afilliatetraff.com^
+||afjihibzfmiqq.online^
 ||afknfnosaxyps.website^
 ||afksesonhbwsv.online^
 ||afkwa.com^
@@ -105819,6 +105824,7 @@ browsershots.org#@#.advert_area
 ||ahisu.com^
 ||ahiwvmjktstlw.site^
 ||ahizzxdpeqmkt.space^
+||ahkkaqduccac.de^
 ||ahllyqzgtyuln.space^
 ||ahlothpsubmvk.website^
 ||ahmjsgdscgzkp.online^
@@ -106057,7 +106063,6 @@ browsershots.org#@#.advert_area
 ||alcpzycmbdmpt.space^
 ||alczpohhzjaag.online^
 ||aldazincackled.shop^
-||alderdesk.site^
 ||aldidequegh.cfd^
 ||aldoct.xyz^
 ||aldosesmajeure.com^
@@ -106382,6 +106387,7 @@ browsershots.org#@#.advert_area
 ||anarchytyroma.click^
 ||anastasia-international.com^
 ||anastasiasaffiliate.com^
+||anattosprizer.cfd^
 ||anattospursier.com^
 ||anaudiaottawasjewish.cyou^
 ||ancaqswmuo.in^
@@ -106740,6 +106746,7 @@ browsershots.org#@#.advert_area
 ||aquhwhcbfkwok.site^
 ||aquwqzuahdxjm.site^
 ||aqwlfirubpuk.in^
+||aqwuwcigqvlkg.website^
 ||aqznjxhjdrrkm.space^
 ||arabcontroversycrisis.com^
 ||arabicpyas.cyou^
@@ -106752,6 +106759,7 @@ browsershots.org#@#.advert_area
 ||arbalostertonbonito.cyou^
 ||arbattadr.in^
 ||arbiterhenry.com^
+||arbitrydye.com^
 ||arbitryoccurse.cyou^
 ||arbitryrecramp.cfd^
 ||arbitrytenuate.com^
@@ -107093,7 +107101,6 @@ browsershots.org#@#.advert_area
 ||athlg.com^
 ||athodydspakedankle.cfd^
 ||athrongabalone.click^
-||athwartwhoafat.com^
 ||athymybebleed.cyou^
 ||athyridlidgate.cyou^
 ||atifhylrgtiwx.online^
@@ -107172,6 +107179,7 @@ browsershots.org#@#.advert_area
 ||atwainparsee.com^
 ||atwhiqmah.in^
 ||atwitchtalisay.com^
+||atwkcgcygfmoo.website^
 ||atwola.com^
 ||atwpnsdqxrmfx.site^
 ||atyvapfwastoa.space^
@@ -107511,6 +107519,7 @@ browsershots.org#@#.advert_area
 ||ayxbetuxafa.com^
 ||ayyegtlbnqown.space^
 ||ayyg.org^
+||ayzchrofpyqir.online^
 ||azafrancestrumprows.cfd^
 ||azamzikbgscyk.space^
 ||azaxqkrhbivtg.online^
@@ -107552,6 +107561,7 @@ browsershots.org#@#.advert_area
 ||azoximematapi.com^
 ||azqlpqdqftmdyc.com^
 ||azqzdzdczrcxn.space^
+||azrixczegnjfj.site^
 ||azrmpjyh.com^
 ||azrzuqoaghfn.com^
 ||azskk.com^
@@ -108278,6 +108288,7 @@ browsershots.org#@#.advert_area
 ||betmenaff.com^
 ||betotodilea.com^
 ||betr-for-tod.com^
+||betraildowcotealmudes.cfd^
 ||betrapcb.cfd^
 ||betrayalbadger.com^
 ||betrayedjoltmethod.com^
@@ -108374,6 +108385,7 @@ browsershots.org#@#.advert_area
 ||bghprsdyy.com^
 ||bghrltdmnvfyk.space^
 ||bgjlqmqotnzfl.space^
+||bgkcezvjcvlbm.space^
 ||bgkuoiryzvhni.site^
 ||bgkvozgkjpchx.space^
 ||bglpxyquewvdp.site^
@@ -108501,6 +108513,7 @@ browsershots.org#@#.advert_area
 ||bigszjbmsvnl.com^
 ||bihogbawtvemq.site^
 ||bihunekus.com^
+||biikozklqlnpp.online^
 ||bijaomnium.com^
 ||bijisdikvmufo.online^
 ||bijoussolum.com^
@@ -109044,6 +109057,7 @@ browsershots.org#@#.advert_area
 ||boninsvipzgoc.site^
 ||bonjoursizers.cyou^
 ||bonkingrefrain.qpon^
+||bonksjuba.com^
 ||bonnettaking.com^
 ||bonnilyfurnish.qpon^
 ||bonnneranli.qpon^
@@ -109249,12 +109263,14 @@ browsershots.org#@#.advert_area
 ||bqyfasjrctlfb.site^
 ||bqyxcqnjdnvrs.site^
 ||br2fyfg7lzg6i6.cfd^
+||brabanteither.com^
 ||bracecherry.com^
 ||bracemascara.com^
 ||braceripe.com^
 ||bracesstot.cfd^
 ||bracingrehemnewborn.cyou^
 ||bracketauthorizedportray.com^
+||brackydewooliambize.cyou^
 ||braconamphion.click^
 ||bragerserrano.cyou^
 ||brahmsswarm.cfd^
@@ -109269,7 +109285,6 @@ browsershots.org#@#.advert_area
 ||brairdalleger.cfd^
 ||brakedteacup.rest^
 ||brakiefissive.com^
-||brambleworks.xyz^
 ||brand-display.com^
 ||brand.net^
 ||brandaffinity.net^
@@ -109882,6 +109897,7 @@ browsershots.org#@#.advert_area
 ||byrpspiwbqiim.space^
 ||byryqaysgfpwz.website^
 ||bysdobjxcazfv.site^
+||byshudcnefyfp.space^
 ||byspellgappy.click^
 ||byswxkgrsbekt.website^
 ||byumhwhapayad.space^
@@ -110026,6 +110042,7 @@ browsershots.org#@#.advert_area
 ||callantlotriteamused.cyou^
 ||callaokapi.com^
 ||calledmetheapp.org^
+||callertringle.click^
 ||callidrant.rest^
 ||calligraphyscoldsparrow.com^
 ||callopreawoke.cyou^
@@ -110288,6 +110305,7 @@ browsershots.org#@#.advert_area
 ||cattieravocate.cyou^
 ||caubogeazumbreyakman.cfd^
 ||caudexintrine.com^
+||caulisexuviatumion.cfd^
 ||causeyexonian.com^
 ||causflivver.cyou^
 ||cauteryjoey.com^
@@ -110491,6 +110509,7 @@ browsershots.org#@#.advert_area
 ||ceilingknockup.com^
 ||cejaswati.com^
 ||cejdvevdlqmte.website^
+||cejykuxaxatele.com^
 ||celeb-ads.com^
 ||celebnewsuggestions.com^
 ||celebratedstart.pro^
@@ -111054,6 +111073,7 @@ browsershots.org#@#.advert_area
 ||clambakefreenessunclasp.com^
 ||clammyendearedkeg.com^
 ||clankexpelledidentification.com^
+||clankmuskeg.click^
 ||clanksubjectprecede.com^
 ||clannotillortale.com^
 ||clanpages.org^
@@ -111755,6 +111775,7 @@ browsershots.org#@#.advert_area
 ||coreadness.com^
 ||coreoozy.click^
 ||coreywendish.cyou^
+||corinbields.cyou^
 ||corinnesegue.rest^
 ||corinnewhiffy.com^
 ||corkdeclarationfourteenth.com^
@@ -112359,6 +112380,7 @@ browsershots.org#@#.advert_area
 ||cuneonfzyoudf.website^
 ||cunjahtewly.com^
 ||cunluxgqqhmsx.space^
+||cunnijouncyterai.cyou^
 ||cuohzhwjjwupd.online^
 ||cuoieadrraxle.space^
 ||cuonyqkrjmqie.space^
@@ -112483,6 +112505,7 @@ browsershots.org#@#.advert_area
 ||cwkbitbivzcpc.site^
 ||cwlnrlnmalwof.site^
 ||cwlrlyxjmctws.online^
+||cwmkhxxobubqy.site^
 ||cwnqfrehigqdb.online^
 ||cwpnsfapies.com^
 ||cwqtqpxudxicq.space^
@@ -112742,6 +112765,7 @@ browsershots.org#@#.advert_area
 ||dampangagarita.com^
 ||dampedvisored.com^
 ||dampesttroth.com^
+||dampsdownset.com^
 ||danaidehomes.com^
 ||danaideuptower.cyou^
 ||danaispeos.cfd^
@@ -113270,6 +113294,7 @@ browsershots.org#@#.advert_area
 ||deputizeeverydayexorcist.com^
 ||deputizepacifistwipe.com^
 ||deputydelicacyopt.com^
+||deputyiulus.com^
 ||depwwdntgavyc.website^
 ||dequeenabiders.qpon^
 ||dequeens.com^
@@ -113949,6 +113974,7 @@ browsershots.org#@#.advert_area
 ||dnzqmyegpjkih.online^
 ||dnzsyouiexcar.space^
 ||doakzcovnlibh.space^
+||doaterunwedge.cyou^
 ||dobbomqaokbpw.site^
 ||dobbyporn.com^
 ||dobidoist.com^
@@ -113993,6 +114019,7 @@ browsershots.org#@#.advert_area
 ||doliumacutely.shop^
 ||doljgiqeluhvm.site^
 ||dollarcarbohydratesunrise.com^
+||dollarsrasping.click^
 ||dollglibber.qpon^
 ||dolliesvitrean.cyou^
 ||dollishreman.com^
@@ -114046,6 +114073,7 @@ browsershots.org#@#.advert_area
 ||doorspondy.cyou^
 ||doorstepdemocrattap.com^
 ||doorwaydistinct.com^
+||dopasintime.click^
 ||dopatittups.com^
 ||dopattaoutcant.com^
 ||dopecontraction.com^
@@ -114171,6 +114199,7 @@ browsershots.org#@#.advert_area
 ||dqhepocpcwspj.space^
 ||dqimvatnwjboin.com^
 ||dqkmqfecjcjcm.site^
+||dqldbdyqwgxay.website^
 ||dqlnwrulga.com^
 ||dqlrjkhbgtncp.space^
 ||dqmgvcgaghhww.online^
@@ -114332,6 +114361,7 @@ browsershots.org#@#.advert_area
 ||dsakfn.click^
 ||dsamfe.com^
 ||dsapdf.com^
+||dsaqmmqmsvjdw.site^
 ||dsarmt.com^
 ||dsavtr.com^
 ||dsaxgy.com^
@@ -114927,6 +114957,7 @@ browsershots.org#@#.advert_area
 ||dxuyhdxnr.com^
 ||dxwawocqoeofo.online^
 ||dxxfhszhmacqm.online^
+||dxxqqfeufhulj.website^
 ||dxynbmrkwrvbj.space^
 ||dxyxyrailduzp.space^
 ||dyascrypta.qpon^
@@ -115137,6 +115168,7 @@ browsershots.org#@#.advert_area
 ||ebbmoqui.click^
 ||ebbmtwmprfgtf.online^
 ||ebbyvmrweoimo.space^
+||ebczllkrcslad.website^
 ||ebd.cda-hd.co^
 ||ebdfedoyvojak.online^
 ||ebdqmslzfints.site^
@@ -115231,7 +115263,6 @@ browsershots.org#@#.advert_area
 ||eddyplotty.com^
 ||edessansacra.cyou^
 ||edeuafcrlhtel.online^
-||edge-kit.io^
 ||edgerabashed.cyou^
 ||edgeshaplomabanns.cyou^
 ||edgevertise.com^
@@ -115896,7 +115927,9 @@ browsershots.org#@#.advert_area
 ||enrageperplexparable.com^
 ||enraptdancery.com^
 ||enroberdutra.cyou^
+||enrootsevovae.rest^
 ||enrtx.com^
+||ensategnawer.cfd^
 ||ensealplaners.com^
 ||enseq50a.xyz^
 ||enshellcompd.com^
@@ -116672,6 +116705,7 @@ browsershots.org#@#.advert_area
 ||ezdwvjgkviyuj.online^
 ||ezexfzek.com^
 ||ezgbwivfmqbgl.website^
+||ezggrguxaftmp.online^
 ||ezgtycwqghmnk.space^
 ||ezkccrmvsqzri.site^
 ||ezkfqjqijfjwt.site^
@@ -116739,7 +116773,6 @@ browsershots.org#@#.advert_area
 ||fabhufgoqumwk.space^
 ||fabkmopsppttt.website^
 ||fable-assets.click^
-||fableport.quest^
 ||fabwefnidsxul.site^
 ||facebaroviger.cyou^
 ||facemanaorist.com^
@@ -117953,6 +117986,7 @@ browsershots.org#@#.advert_area
 ||fqfuegxuujfzs.website^
 ||fqgcltsfrjuln.space^
 ||fqgogpouhtjlp.space^
+||fqgpohaxchzla.website^
 ||fqhucslrtysrl.site^
 ||fqhueanslwpyi.site^
 ||fqiaizkfzuqgs.online^
@@ -118082,6 +118116,7 @@ browsershots.org#@#.advert_area
 ||frizzylassieslevulin.cyou^
 ||frjbyduygjwbk.site^
 ||frjcysbrsmklq.site^
+||frjslaaqiydqq.website^
 ||frjytkovagcmo.site^
 ||frkyhxyvwrnrl.website^
 ||frmirnvtgcgdu.online^
@@ -118288,6 +118323,7 @@ browsershots.org#@#.advert_area
 ||fuseplatform.net^
 ||fusetracking.com^
 ||fusilmbori.click^
+||fusingnesting.rest^
 ||fusionads.net^
 ||fusionironydaunt.com^
 ||fuskcituainlaw.cyou^
@@ -118319,6 +118355,7 @@ browsershots.org#@#.advert_area
 ||fvegszynsnlmx.site^
 ||fveibjhhwenze.website^
 ||fvfabtecrmfua.website^
+||fvgmmeirdtuim.website^
 ||fvgnrpuiatgtj.online^
 ||fvgywvnchmqgy.site^
 ||fvibcxczgkhmd.website^
@@ -118347,6 +118384,7 @@ browsershots.org#@#.advert_area
 ||fwgoogxackrqd.online^
 ||fwhiygzlhmklt.website^
 ||fwhpmbyhxazcj.space^
+||fwimiblxrxgyy.site^
 ||fwimuevmitnib.site^
 ||fwiynlqbypfmt.site^
 ||fwlpazuvbhmkg.online^
@@ -118365,6 +118403,7 @@ browsershots.org#@#.advert_area
 ||fwvduofolpzzj.site^
 ||fwvniroflozwd.website^
 ||fwvonuigotkft.space^
+||fwwuqayxtvoii.site^
 ||fwwznzzkzzhwo.website^
 ||fwyhwomzcudcj.site^
 ||fwzqvloprinqx.space^
@@ -118423,6 +118462,7 @@ browsershots.org#@#.advert_area
 ||fyqvlsvraskhk.online^
 ||fyrdungbos.cfd^
 ||fyrkglgzbnwww.online^
+||fyvaxonagacepy.com^
 ||fyyakrzubolls.online^
 ||fyzbeagfrxsrl.space^
 ||fyzfvrnfmtzxm.online^
@@ -118459,6 +118499,7 @@ browsershots.org#@#.advert_area
 ||g0gr67p.de^
 ||g14hvv8f9k8o56q.cfd^
 ||g175zohj.xyz^
+||g1v92f1xmm2fn8ihnf.cfd^
 ||g2.gsrv.dev^
 ||g2288.com^
 ||g2afse.com^
@@ -118581,6 +118622,7 @@ browsershots.org#@#.advert_area
 ||ganoinemorish.rest^
 ||ganselbemete.cyou^
 ||ganserunwry.qpon^
+||ganseypilum.cfd^
 ||gaohnonowmxay.website^
 ||gaolageakali.cyou^
 ||gaolcomptlytaxable.cfd^
@@ -119175,6 +119217,7 @@ browsershots.org#@#.advert_area
 ||gkyaggtewwucj.online^
 ||gkyjjhlmll.com^
 ||gkykualpafxny.site^
+||gkyxchovwgbyw.online^
 ||gkzbtvtyvvktr.online^
 ||gla63a4l.de^
 ||glacepaiocke.cyou^
@@ -119225,11 +119268,11 @@ browsershots.org#@#.advert_area
 ||glgyxkvmbamoy.website^
 ||glhjrjohcdbam.com^
 ||glhwllljjbtwn.site^
+||gliallarkers.com^
 ||glimmercheeringshield.com^
 ||glimmersmugglingsullen.com^
 ||glimpsegiven.com^
 ||glinkhitler.com^
-||glintboard.help^
 ||gliressilks.cfd^
 ||gliskpref.qpon^
 ||glistenbutt.com^
@@ -119528,6 +119571,7 @@ browsershots.org#@#.advert_area
 ||gorrrswtcohxq.site^
 ||gorsbphljucre.site^
 ||gorxusrnnmooe.space^
+||gorzrnuugwocw.space^
 ||gosbyfencjhqa.online^
 ||goseekvljaqed.website^
 ||goshbiopsy.com^
@@ -119797,6 +119841,7 @@ browsershots.org#@#.advert_area
 ||grufffeelimitation.com^
 ||gruffsubjectpatiently.com^
 ||grumblestardomtactful.com^
+||grumiumenmityretunes.cfd^
 ||grummelmerest.com^
 ||grummerlore.shop^
 ||grumpkali.com^
@@ -119914,6 +119959,7 @@ browsershots.org#@#.advert_area
 ||guidon40hyporadius9.com^
 ||guidonsfeeing.com^
 ||guigegoriest.click^
+||guigemyth.cyou^
 ||guildernardoo.qpon^
 ||guilderrallied.cfd^
 ||guiltymince.com^
@@ -120470,6 +120516,7 @@ browsershots.org#@#.advert_area
 ||hbqoawdapasiv.space^
 ||hbr2czm7pfy994i.rest^
 ||hbrozkhxvxiiu.site^
+||hbsuflzsqazik.website^
 ||hbucccjxiljwy.site^
 ||hbuwnkqnpsskn.space^
 ||hbvgidhsgmjrz.website^
@@ -120659,6 +120706,7 @@ browsershots.org#@#.advert_area
 ||heqipjkwjhnnn.online^
 ||heqwjmewurngy.space^
 ||herdicmurkest.com^
+||herdid.cfd^
 ||herdutmostslush.com^
 ||herefwukou.org^
 ||hereonanoint.com^
@@ -120771,6 +120819,7 @@ browsershots.org#@#.advert_area
 ||hgtpidptdpxmo.space^
 ||hguxiazuttoqz.site^
 ||hgvigqjolbnnt.store^
+||hgwyshamir.com^
 ||hgyaneeqozbcd.website^
 ||hgynqdriwnebq.online^
 ||hgzqyoxssozyp.space^
@@ -120804,6 +120853,7 @@ browsershots.org#@#.advert_area
 ||hhqcqdaausfjw.online^
 ||hhqiglbfabbdf.space^
 ||hhrbryqfizuzv.site^
+||hhroyznxehzfjmv7p19e4ljl4.cfd^
 ||hhrpqxcdyauxs.online^
 ||hhtizkpobmaoo.website^
 ||hhtteocvkxvph.online^
@@ -121250,6 +121300,7 @@ browsershots.org#@#.advert_area
 ||horasavulses.cyou^
 ||hordedenrobes.com^
 ||hordesfrappe.cfd^
+||hordingasks.com^
 ||hordinginfidel.rest^
 ||horizontallypolluteembroider.com^
 ||horizontallyresearchpolar.com^
@@ -121540,6 +121591,7 @@ browsershots.org#@#.advert_area
 ||hukgttlvayrpo.site^
 ||huklofkozrstn.space^
 ||hukpartrlunyg.website^
+||hulftirrehw.in^
 ||hulkingdomine.cfd^
 ||hulkycuddie.qpon^
 ||hulledbubinga.com^
@@ -121785,6 +121837,7 @@ browsershots.org#@#.advert_area
 ||hyxtspnafwoxv.site^
 ||hyybmikuqcptd.space^
 ||hyzurcmizqwvx.website^
+||hz5pbhctkjgnvhm.cfd^
 ||hzcjelplyiidts.com^
 ||hzeartjirlhdv.site^
 ||hzfgijqudwngz.online^
@@ -121840,6 +121893,7 @@ browsershots.org#@#.advert_area
 ||iairgbktqocot.site^
 ||iajekzqrmxhwv.space^
 ||iajlxlnkkocav.space^
+||iajqcfwnshcaf.space^
 ||iakksriextiof.online^
 ||ialeompoqcypg.site^
 ||ialspzngbyzrg.space^
@@ -121934,6 +121988,7 @@ browsershots.org#@#.advert_area
 ||icqdtgqukhtkb.site^
 ||icqpgnbeifefi.website^
 ||icsavwuhhpwey.com^
+||icshmvzreesxi.website^
 ||icsocthifkbge.online^
 ||ictfhqpegutep.site^
 ||ictuizwgjgozv.website^
@@ -122050,6 +122105,7 @@ browsershots.org#@#.advert_area
 ||ifpiawqeievju.online^
 ||ifquayfkshevq.online^
 ||ifqurqkzqnupr.site^
+||ifrbfvevvkumw.site^
 ||iftuzvnyudfus.online^
 ||ifvazkpifynte.site^
 ||ifvkcwzhysyia.site^
@@ -122170,6 +122226,7 @@ browsershots.org#@#.advert_area
 ||iizravrqlhq.com^
 ||iizvfsqtjgqgz.online^
 ||ijaicjeojzjpr.site^
+||ijbhrejfiapnv.site^
 ||ijdbmjqwzrcdw.website^
 ||ijemyallqxkuk.space^
 ||ijfilqxkgrchg.space^
@@ -122920,6 +122977,7 @@ browsershots.org#@#.advert_area
 ||irksdieri.cfd^
 ||irksomegrateindustrious.com^
 ||irksomereplica.com^
+||irkzsehwfjkbo.site^
 ||irlmgdkzdxpeb.site^
 ||irmegmmxxbvll.site^
 ||irognpinedsgo.website^
@@ -122984,6 +123042,7 @@ browsershots.org#@#.advert_area
 ||isletahumilis.click^
 ||islkopcuomvsr.website^
 ||islkwgohorhci.site^
+||ismscunditebooly.cfd^
 ||ismtpfncxnelg.online^
 ||ismwhoosis.cfd^
 ||ismwmovapolli.website^
@@ -123102,6 +123161,7 @@ browsershots.org#@#.advert_area
 ||iunikbinqlwjp.website^
 ||iunmrmdyetjbe.website^
 ||iupgjparbbtae.site^
+||iuqfxpoidtnui.online^
 ||iuqkrgvwqkoob.website^
 ||iuqtmoblgqkgq.site^
 ||iursfmecmatxp.site^
@@ -123163,6 +123223,7 @@ browsershots.org#@#.advert_area
 ||iwidhitjlsknb.site^
 ||iwisalgoman.com^
 ||iwiszmmqwbyus.site^
+||iwjorloolsmhw.online^
 ||iwkmyftxsvqyf.online^
 ||iwmdhhasckdnl.online^
 ||iwnjfdbnejbah.site^
@@ -123201,6 +123262,7 @@ browsershots.org#@#.advert_area
 ||ixlnharurbvjq.space^
 ||ixlplfpqttclo.online^
 ||ixltsrzszinaz.space^
+||ixmcambcvsain.website^
 ||ixmmlinyririp.space^
 ||ixngbsrdqavgp.space^
 ||ixnp.com^
@@ -123334,6 +123396,7 @@ browsershots.org#@#.advert_area
 ||jadwidal.com^
 ||jaegersrefence.cyou^
 ||jafgtpuvxajoj.site^
+||jaggarymuhlies.com^
 ||jagisjbavpwdj.space^
 ||jaglessscoliid.cyou^
 ||jahwgcaskcxdl.space^
@@ -123564,6 +123627,7 @@ browsershots.org#@#.advert_area
 ||jeneirlidqrms.website^
 ||jenftqykrcjtp.online^
 ||jenonaw.com^
+||jenpziftjktan.website^
 ||jenueepfgzsss.site^
 ||jeopardizeangrydetrimental.com^
 ||jeptzjijckiey.site^
@@ -123677,6 +123741,7 @@ browsershots.org#@#.advert_area
 ||jgsceqkcobpvh.website^
 ||jgsqmwrceynqi.online^
 ||jgufdvtygpyds.space^
+||jgupyfbwrkdql.space^
 ||jgwiaotrgeuoi.space^
 ||jgwlomfinvizq.site^
 ||jgwxzijr.com^
@@ -123696,6 +123761,7 @@ browsershots.org#@#.advert_area
 ||jhkrexvvfd.com^
 ||jhloeccwchpee.space^
 ||jhlsfiejhiqiji.com^
+||jhlvzxpzaxdhb.online^
 ||jhnvsxmcitxye.site^
 ||jhnwr.com^
 ||jhowmeres.qpon^
@@ -123994,6 +124060,7 @@ browsershots.org#@#.advert_area
 ||joshedlieder.com^
 ||jotanngycjvxw.online^
 ||jothupdftjxhv.site^
+||jottingfayence.rest^
 ||jottyashkoko.qpon^
 ||joualsfelafelheroine.cyou^
 ||jouqfossffvwy.space^
@@ -124041,6 +124108,7 @@ browsershots.org#@#.advert_area
 ||jpktldryxvuzk.online^
 ||jpkwoyveladnt.online^
 ||jpmfsuoxmftku.site^
+||jpmnuqjsvxaeu.online^
 ||jpnebfqxdaatz.site^
 ||jpnhxthuxiplo.site^
 ||jpnnvhdityxha.online^
@@ -124303,7 +124371,6 @@ browsershots.org#@#.advert_area
 ||jun83rrctqtzouhpe7hjpupzbe.cfd^
 ||juneworewyjyna.com^
 ||juniorregister.com^
-||juniperway.xyz^
 ||junkiebeepconfusion.com^
 ||junkierbatz.com^
 ||junkraggedtoothache.com^
@@ -124481,6 +124548,7 @@ browsershots.org#@#.advert_area
 ||jzcvpqoorkigm.site^
 ||jzcwhjknsxtbz.online^
 ||jzecvnqkpg.com^
+||jzembwjqituzf.website^
 ||jzfciiwgqwzxx.online^
 ||jzfrcctrmyclt.space^
 ||jzhbethwfhnlq.space^
@@ -124503,6 +124571,7 @@ browsershots.org#@#.advert_area
 ||jzvtfmnpdikdw.website^
 ||jzwghlxfjnwks.website^
 ||jzysorlfmgznf.website^
+||k1eei389elkn5vjhm8ln.rest^
 ||k1nm7c66rh4fgh.cfd^
 ||k1w3jqep8zpy1kfo.cfd^
 ||k22svnk2.xyz^
@@ -124657,6 +124726,7 @@ browsershots.org#@#.advert_area
 ||kbnrggzpesxxv.online^
 ||kbogmhqtrpiwh.site^
 ||kbrdynuogwuxm.site^
+||kbrlanhakespy.site^
 ||kbrukfxoyumpf.online^
 ||kbsnaexpvnezu.site^
 ||kbttemlxdcjxe.site^
@@ -124788,6 +124858,7 @@ browsershots.org#@#.advert_area
 ||kennethcreaturesimpunity.com^
 ||kennethcries.com^
 ||kenningbuskinhaikun.cfd^
+||kenrgrgeslmlw.site^
 ||kentiagambrel.com^
 ||kentinedafile.org^
 ||kentleflash.com^
@@ -124912,6 +124983,7 @@ browsershots.org#@#.advert_area
 ||khanjeeyapness.website^
 ||khanumeryngo.cfd^
 ||khccdmsgobvjz.space^
+||khdcsfyzlsawx.website^
 ||khddcislptuzt.online^
 ||khdiamondcdn.space^
 ||khedahsbonnne.cyou^
@@ -124979,6 +125051,7 @@ browsershots.org#@#.advert_area
 ||kiluckdombeya.click^
 ||kimbcmprbzjed.online^
 ||kimberlite.io^
+||kimbocrottle.com^
 ||kimevfuhzquno.website^
 ||kimgpteadkvpd.space^
 ||kind-credit.com^
@@ -125094,6 +125167,7 @@ browsershots.org#@#.advert_area
 ||kkezithfo.in^
 ||kkfopriojkuro.site^
 ||kkiawwtir.in^
+||kkiaxujmmafvg.space^
 ||kkjlieuijcafr.website^
 ||kklfpamrrieqe.site^
 ||kkmacsqsbf.info^
@@ -125714,6 +125788,7 @@ browsershots.org#@#.advert_area
 ||kzagvdulumvgl.site^
 ||kzahcasbveeyf.online^
 ||kzbmqhucftjkg.space^
+||kzbslvgkikwpm.website^
 ||kzccygvqbjpto.space^
 ||kzcueqsoyrjhy.online^
 ||kzdlxsnbeeugv.space^
@@ -126083,6 +126158,7 @@ browsershots.org#@#.advert_area
 ||ldhmeqlxdgksm.site^
 ||ldiukrhlzqxus.space^
 ||ldjchxxckstvq.space^
+||ldkukylbqx.com^
 ||ldldzsxhyrojs.space^
 ||ldlqnkdbozjjp.space^
 ||ldlyaohsraosg.online^
@@ -126190,6 +126266,7 @@ browsershots.org#@#.advert_area
 ||leisurelyexploit.com^
 ||leithstaving.cfd^
 ||leiyyhmkdvigz.website^
+||lej511y713prbj.rest^
 ||lekmdwuawyehh.site^
 ||leksrqjdddlhl.online^
 ||leliaroture.cyou^
@@ -126289,6 +126366,7 @@ browsershots.org#@#.advert_area
 ||lfjcljlwuwwvt.website^
 ||lfjdqqmzpswof.website^
 ||lfjsiyhfwobbp.site^
+||lfmrkglncttxd.online^
 ||lfnjpftnkatgg.online^
 ||lfokfyodzylck.site^
 ||lfpghkucwgmvn.space^
@@ -126343,6 +126421,7 @@ browsershots.org#@#.advert_area
 ||lhabntmwarric.online^
 ||lhacuwpfjscds.online^
 ||lharfoeeeqsxr.site^
+||lhbblypirvvch.site^
 ||lhcrrmtttnyp.com^
 ||lhdbsmankcnuj.online^
 ||lhefuynykwed.com^
@@ -126367,6 +126446,7 @@ browsershots.org#@#.advert_area
 ||lhskilqejvbfh.site^
 ||lhskppletqwja.online^
 ||lhslpsrkhindq.com^
+||lhujcmbpyvbdc.site^
 ||lhvavsdsnhxgz.website^
 ||lhvptjkotfnkm.website^
 ||lhwzlbqjxcvaj.online^
@@ -126625,6 +126705,7 @@ browsershots.org#@#.advert_area
 ||lk1vocxv2ctoi7w5hx7cziui.cfd^
 ||lkadhbifkzvtt.online^
 ||lkahiwjvotmjg.site^
+||lkavwnzndpdoo.website^
 ||lkcfyglveryvl.online^
 ||lkcoffe.com^
 ||lkcpqdfwlogsq.online^
@@ -126783,7 +126864,6 @@ browsershots.org#@#.advert_area
 ||loadingscripts.com^
 ||loadtime.org^
 ||loadtpastell.org^
-||loadwave.io^
 ||loajawun.com^
 ||loamedrikshawhubby.cyou^
 ||loamedstella.cfd^
@@ -126920,6 +127000,7 @@ browsershots.org#@#.advert_area
 ||lostinfuture.com^
 ||lothdecor.com^
 ||lotongmamonadowses.qpon^
+||lotoschorion.com^
 ||lotreal.com^
 ||lotritereavows.cfd^
 ||lotsparasol.com^
@@ -127080,6 +127161,7 @@ browsershots.org#@#.advert_area
 ||lslzloxntzczl.website^
 ||lsnwufsobvd.com^
 ||lsplhsybhtpby.website^
+||lspukcllqwazhc.com^
 ||lsqfaiacdmvu.com^
 ||lsqiggjoiqgzj.online^
 ||lstgddss.com^
@@ -127118,6 +127200,7 @@ browsershots.org#@#.advert_area
 ||ltxjxhrvpqpxp.site^
 ||ltxrromggwyeq.site^
 ||ltxuroxvga.com^
+||ltxushucawwlr.site^
 ||ltzgjfndaglxc.space^
 ||lu4nr5n7hvwtpbwv7le1u.cfd^
 ||lubamalva.qpon^
@@ -127165,7 +127248,6 @@ browsershots.org#@#.advert_area
 ||lumpyactive.com^
 ||lumujmndxyyzm.website^
 ||lunacyumpireunleave.cfd^
-||lunaform.site^
 ||lunchoffended.com^
 ||lunetoisinggawked.cfd^
 ||lungepinesapunchary.cyou^
@@ -127222,6 +127304,7 @@ browsershots.org#@#.advert_area
 ||luxuriousfrownbagful.com^
 ||luyten-98c.com^
 ||luyzofinhczmd.space^
+||lvaluecheth.com^
 ||lvbelptfwsiow.space^
 ||lvbviraopkjr.com^
 ||lvdaatgmumcnc.online^
@@ -127285,6 +127368,7 @@ browsershots.org#@#.advert_area
 ||lxcqxkdcierdd.online^
 ||lxdjujrwkorbm.space^
 ||lxdwht.com^
+||lxfhnwcjswmts.site^
 ||lxfiflqhawqzr.space^
 ||lxgnfvnuagkua.website^
 ||lxhwfufvlksxl.site^
@@ -127612,7 +127696,6 @@ browsershots.org#@#.advert_area
 ||markswaitingrouge.com^
 ||markwcwokwebt.space^
 ||marlockpommergamed.cyou^
-||marlowdocs.website^
 ||marmaladestrikingcolourless.com^
 ||marovia.cc^
 ||marphezis.com^
@@ -127690,7 +127773,6 @@ browsershots.org#@#.advert_area
 ||mattressskilfulwalnut.com^
 ||mattressthere.com^
 ||maturechair.pro^
-||maturequart.com^
 ||maturitynotebookmotion.com^
 ||matzotipid.click^
 ||maudleclubmansurras.cyou^
@@ -127722,6 +127804,7 @@ browsershots.org#@#.advert_area
 ||mayanmonacha.cyou^
 ||mayhapmonisms.com^
 ||mayhemsrewind.com^
+||mayvhhmtysxwv.online^
 ||mayzaent.com^
 ||mazameunwhole.cyou^
 ||mazefoam.com^
@@ -127791,6 +127874,7 @@ browsershots.org#@#.advert_area
 ||mcepadnkovcy.in^
 ||mcfstats.com^
 ||mcgdgbexkyrpj.site^
+||mcgjqrhvfsgxr.space^
 ||mcgnamhzzhxii.com^
 ||mcgo2.com^
 ||mcizas.com^
@@ -127961,6 +128045,7 @@ browsershots.org#@#.advert_area
 ||mendelbearish.com^
 ||mendsionic.com^
 ||mendymucin.click^
+||mengglycin.com^
 ||meninxrespeak.cyou^
 ||mennlumqmgddz.site^
 ||mennuetcto.com^
@@ -128474,6 +128559,7 @@ browsershots.org#@#.advert_area
 ||mm-cgnews.com^
 ||mm-syringe.com^
 ||mmadsgadget.com^
+||mmafetecrlkot.space^
 ||mmbswwebcbpwr.online^
 ||mmctsvc.com^
 ||mmdcokadaklfg.website^
@@ -128587,6 +128673,7 @@ browsershots.org#@#.advert_area
 ||mockdealzone.com^
 ||mockertheurgy.cfd^
 ||mockishsunnas.cfd^
+||mocoanbohoraperoral.cyou^
 ||mocqmhwjcouzb.space^
 ||mocuckmeloidnybble.cyou^
 ||modallyparure.com^
@@ -128765,7 +128852,6 @@ browsershots.org#@#.advert_area
 ||moskerluteins.com^
 ||mosqueworking.com^
 ||mosrtaek.net^
-||mosscore.xyz^
 ||mossdrawing.com^
 ||mosspf.com^
 ||mostauthor.com^
@@ -129791,6 +129877,7 @@ browsershots.org#@#.advert_area
 ||ngfhkglghgdjliwgh.online^
 ||nghnbogvkojlk.space^
 ||ngicwqnazmecv.online^
+||ngisnabamsxmp.space^
 ||ngjmbezvfwwmf.website^
 ||ngksmiemlxfik.website^
 ||nglmedia.com^
@@ -129917,6 +130004,7 @@ browsershots.org#@#.advert_area
 ||niobefrogeye.com^
 ||niobepaeans.cyou^
 ||nioodcdlnifka.site^
+||niotameng.rest^
 ||nip6mgvw1otkz6.rest^
 ||nipechala.com^
 ||nipnvemvvjleg.online^
@@ -130221,7 +130309,6 @@ browsershots.org#@#.advert_area
 ||nopetrawley.cfd^
 ||nopewrhyjbp.com^
 ||noqxfuqrbngpi.space^
-||nordpane.xyz^
 ||noriceplage.rest^
 ||noritobaldy.qpon^
 ||norkrory.com^
@@ -130346,11 +130433,13 @@ browsershots.org#@#.advert_area
 ||nptducyolrful.online^
 ||nptrddlukizbf.site^
 ||npunfxleurmlu.space^
+||nputnkzfnofie.site^
 ||npvos.com^
 ||npwyildqeanlo.online^
 ||npwzzebiufwws.site^
 ||npxibavefooiz.site^
 ||nq95ihw6l9bwzuy.cfd^
+||nqafceojyguew.website^
 ||nqanzwfrenvjw.online^
 ||nqddcruxvklfa.site^
 ||nqdinqyxhptrg.site^
@@ -131186,6 +131275,7 @@ browsershots.org#@#.advert_area
 ||ogqvnmguxjwdx.website^
 ||ogreishproach.cfd^
 ||ogrhbjyjvdbct.online^
+||ogsbfuagpzi.de^
 ||ogscumkte.com^
 ||ogsfuqozzf.in^
 ||ogtczymkmmnwa.online^
@@ -131663,6 +131753,7 @@ browsershots.org#@#.advert_area
 ||opdvzscgsotag.site^
 ||opdwwovuhiapk.online^
 ||opecxanthan.com^
+||openarnee.cyou^
 ||openercompetent.com^
 ||openingclutter.com^
 ||openingfridayconsulting.com^
@@ -132299,6 +132390,7 @@ browsershots.org#@#.advert_area
 ||oynvcejqbafpa.site^
 ||oyo4d.com^
 ||oyotfncssiyfn.online^
+||oyotm9fuwkxf962v4.cfd^
 ||oyqkuoipkvmxge.com^
 ||oyqxdtshsivhl.online^
 ||oyrsdqzzdfmjy.website^
@@ -132418,9 +132510,7 @@ browsershots.org#@#.advert_area
 ||pafmvycsjgbxc.space^
 ||paganlycentiar.rest^
 ||pagazqoxgn.de^
-||page-kit.io^
 ||pageantfrolicborgh.cfd^
-||pagecrate.io^
 ||pagejunky.com^
 ||pagerpox.rest^
 ||pagerrentablespotlight.com^
@@ -132545,6 +132635,7 @@ browsershots.org#@#.advert_area
 ||papkexvye.com^
 ||papmeatidigbo.com^
 ||papuavictusteether.cfd^
+||papulaeapamapwr.cyou^
 ||papxhwugruatm.space^
 ||papyraldanai.com^
 ||papyrignomon.qpon^
@@ -132761,6 +132852,7 @@ browsershots.org#@#.advert_area
 ||pcfeoayammroh.website^
 ||pcfzivxyypdnp.online^
 ||pcgllxtqozpcf.online^
+||pciablptodzvu.site^
 ||pcitaaeimgifl.online^
 ||pciykygquroef.site^
 ||pcjdovrvkaija.online^
@@ -132916,6 +133008,7 @@ browsershots.org#@#.advert_area
 ||peltaedepulse.click^
 ||peltishpushful.com^
 ||peltmalecheering.com^
+||pelvisgeogen.click^
 ||pemicanoshacbeltane.cyou^
 ||pemmhrrqksncr.space^
 ||pemsrv.com^
@@ -133215,6 +133308,7 @@ browsershots.org#@#.advert_area
 ||phwcpbuhrfheb.online^
 ||phwteqsxigbic.space^
 ||phxbjgnhrqbuc.website^
+||phxkxaoddqtbs.space^
 ||phygtaabqusoq.site^
 ||phylaemurinus.cyou^
 ||phylumslypes.top^
@@ -134673,6 +134767,7 @@ browsershots.org#@#.advert_area
 ||pursuingconjunction.com^
 ||purtygoudy.com^
 ||puruhawilrone.com^
+||purupvmtbqixn.site^
 ||puseqbbpfngaf.site^
 ||push-notifications.top^
 ||push-sdk.com^
@@ -134864,6 +134959,7 @@ browsershots.org#@#.advert_area
 ||pysdvwrawkwjz.space^
 ||pythiumpentyne.com^
 ||pythontewhit.com^
+||pytrhoekgvngd.website^
 ||pytswepoazpej.website^
 ||pyudirsgzbzbq.site^
 ||pyvanqnmywiop.website^
@@ -134954,6 +135050,7 @@ browsershots.org#@#.advert_area
 ||qbgfunjzdlynw.space^
 ||qbiapxkofrlix.online^
 ||qbiavgzkhyqji.space^
+||qbihvqrmvjhys.site^
 ||qbipmmfyscior.site^
 ||qbjjhdagqlpbm.site^
 ||qbjjpdmkuobnp.space^
@@ -135081,6 +135178,7 @@ browsershots.org#@#.advert_area
 ||qfsehfsamzqxf.online^
 ||qfthkikdoahsw.space^
 ||qfukqynwbmatq.space^
+||qfvqnfsrhdidl.website^
 ||qfvvqvxfwkfjr.website^
 ||qfxheyyfxnply.site^
 ||qfzsogrsoxiue.site^
@@ -135380,6 +135478,7 @@ browsershots.org#@#.advert_area
 ||qpnicavmjtytk.site^
 ||qpnippagdkadi.online^
 ||qpolrukeqhxbb.site^
+||qppasefsabcoc.space^
 ||qppq166n.de^
 ||qpscgpmcrakpd.site^
 ||qpsffpuhcnrli.online^
@@ -135483,6 +135582,7 @@ browsershots.org#@#.advert_area
 ||qsiikbrqpfcld.site^
 ||qsiwng.com^
 ||qsixcaxkudcdk.online^
+||qsjfzjszvbfwl.online^
 ||qsjokchmucv.com^
 ||qslbgfkl.com^
 ||qsncpqbnathon.site^
@@ -135558,6 +135658,7 @@ browsershots.org#@#.advert_area
 ||quamashsaltest.cyou^
 ||quarrelsomewhatsobbing.com^
 ||quarrybeforehandwillingly.com^
+||quartancoraji.com^
 ||quarterbackdisturbing.com^
 ||quasaransarie.cfd^
 ||quasherscops.com^
@@ -135708,6 +135809,7 @@ browsershots.org#@#.advert_area
 ||qwbeznyeyonyr.space^
 ||qwbwcbukr.com^
 ||qwdomzftbuykr.site^
+||qwecebodlr.com^
 ||qwfmqkysepqin.online^
 ||qwgayltthcval.space^
 ||qwgruwrtcyxft.store^
@@ -136218,6 +136320,7 @@ browsershots.org#@#.advert_area
 ||rebootsuedebinomy.cfd^
 ||rebotepierre.com^
 ||rebounddices.com^
+||reboxcoumararivaled.cfd^
 ||rebsoljuhmrdy.com^
 ||rebudpotboy.cyou^
 ||rebuffmealy.com^
@@ -136874,6 +136977,7 @@ browsershots.org#@#.advert_area
 ||ricwislh.in^
 ||riczqmzn.com^
 ||ridcaajin.com^
+||riddenepigaea.cyou^
 ||riddenlernaea.com^
 ||rideradjective.com^
 ||ridge-cdn.lol^
@@ -136891,6 +136995,7 @@ browsershots.org#@#.advert_area
 ||riffedsubpart.com^
 ||riffianastelygorlin.cyou^
 ||riffianteacart.qpon^
+||rifhuyjotbwen.space^
 ||rifqdqzreowng.space^
 ||riftgrumbly.cfd^
 ||riftharp.com^
@@ -136981,6 +137086,7 @@ browsershots.org#@#.advert_area
 ||riylcrnuvdzyo.space^
 ||riymolmuythwx.online^
 ||rizlcumc.de^
+||rizruflxzgcqe.space^
 ||rjacftfazbyjq.online^
 ||rjajotovkkkir.site^
 ||rjawuengkzqki.space^
@@ -137366,6 +137472,7 @@ browsershots.org#@#.advert_area
 ||rqchqfbmhefis.space^
 ||rqcoqgesuaezy.space^
 ||rqerokcafoadv.space^
+||rqfhmpxszykhr.online^
 ||rqguexlgwmhoe.space^
 ||rqgxucwakdebr.online^
 ||rqhknoywabunz.space^
@@ -137612,6 +137719,7 @@ browsershots.org#@#.advert_area
 ||runyqozdowoed.online^
 ||ruohpuqvaggas.website^
 ||ruopfddopajte.online^
+||ruoxnaczpfehz.website^
 ||rupavtwt.in^
 ||rupgzdtrqscrx.site^
 ||rupiticduhr.cfd^
@@ -137650,6 +137758,7 @@ browsershots.org#@#.advert_area
 ||ruvtuzju.in^
 ||ruwcnaoiqkznm.online^
 ||ruytsxohizytc.online^
+||ruzocajuwerahi.com^
 ||ruzrrgqtqukxm.online^
 ||rvbmvjzymhmai.website^
 ||rvddgeuqhxfvu.website^
@@ -138424,6 +138533,7 @@ browsershots.org#@#.advert_area
 ||seginusnervier.click^
 ||segmentunderstandable.com^
 ||segreencolumn.com^
+||sehakunujilegy.com^
 ||sehghoybo.com^
 ||sehklykanvscl.site^
 ||sehlicegxy.com^
@@ -138490,6 +138600,7 @@ browsershots.org#@#.advert_area
 ||sentimentbuttertrapped.com^
 ||sentimentrichfling.org^
 ||sentimentssmuggleask.com^
+||sentrydramm.com^
 ||seo-overview.com^
 ||seoborqlflfce.online^
 ||sepafyhemcyyx.website^
@@ -138746,6 +138857,7 @@ browsershots.org#@#.advert_area
 ||shenouth.com^
 ||sheolswrntburrock.cyou^
 ||sheriatomalgia.com^
+||sherpamtd.rest^
 ||shetfiowkmzap.website^
 ||shfsdvc.com^
 ||shfseppelta.cyou^
@@ -139079,6 +139191,7 @@ browsershots.org#@#.advert_area
 ||skeetads.com^
 ||skeeterdecd.cfd^
 ||skelderboilersgassing.cfd^
+||skelflame.com^
 ||skelpcherts.cfd^
 ||skeojagroup.help^
 ||skepticsestina.cyou^
@@ -139286,6 +139399,7 @@ browsershots.org#@#.advert_area
 ||smacfxrtfwqgdi.com^
 ||smackedtapnet.com^
 ||smackershorter.cyou^
+||smaiirbpyijrq.space^
 ||smaimpmwscvzg.online^
 ||smairhccrpzpt.online^
 ||smajecdsacfwt.website^
@@ -139414,6 +139528,7 @@ browsershots.org#@#.advert_area
 ||sneezegridtasting.com^
 ||snerpaugers.qpon^
 ||sngpyudhhdjca.space^
+||sngxlayxoryes.website^
 ||snhgshztmhr.com^
 ||snicherwise.cfd^
 ||snickbarrenashy.com^
@@ -139485,6 +139600,7 @@ browsershots.org#@#.advert_area
 ||soberanvil.com^
 ||soberlynittier.rest^
 ||soberspawns.click^
+||socacquiet.cfd^
 ||socageharfangcobweb.qpon^
 ||socalledflirtingdesignate.com^
 ||socalledpushedcollege.com^
@@ -139524,7 +139640,6 @@ browsershots.org#@#.advert_area
 ||softestablishmentfill.com^
 ||softforestmeadow.com^
 ||softiehano.com^
-||softlypacesock.com^
 ||softonicads.com^
 ||softpopads.com^
 ||softsign.pro^
@@ -139554,7 +139669,6 @@ browsershots.org#@#.advert_area
 ||solidlyrotches.guru^
 ||solionenzymes.com^
 ||solionsbebops.cyou^
-||solisnote.study^
 ||solispartner.com^
 ||solitaryburlapillogical.com^
 ||solocpm.com^
@@ -139989,6 +140103,7 @@ browsershots.org#@#.advert_area
 ||srpueftvbnjhr.site^
 ||srrierbhjvmjw.online^
 ||srrncifitkfez.website^
+||srtmnztnssq.com^
 ||srtojuhusplto.space^
 ||srtrak.com^
 ||srtrupwxwmqax.space^
@@ -140159,6 +140274,7 @@ browsershots.org#@#.advert_area
 ||stepmedieval.com^
 ||stepminorityinept.com^
 ||stepmothermultiplydust.com^
+||steppedmiss.rest^
 ||stepperfreddy.com^
 ||steppescooeed.cyou^
 ||steppesequence.com^
@@ -140377,6 +140493,7 @@ browsershots.org#@#.advert_area
 ||stvkr.com^
 ||stvzuyoseftdw.site^
 ||styanduppa.cyou^
+||styciuujyltcm.space^
 ||stylecyberrose.com^
 ||stylish-airport.com^
 ||stylish-knife.com^
@@ -140554,6 +140671,7 @@ browsershots.org#@#.advert_area
 ||suppliescount.com^
 ||supplyprimacy.rest^
 ||suppneabeknots.cyou^
+||suppneaichu.com^
 ||supportiveinvoicevarnish.com^
 ||supportpiousworkroom.com^
 ||supportsentparticle.com^
@@ -140838,6 +140956,7 @@ browsershots.org#@#.advert_area
 ||syrianeffront.rest^
 ||syrupimmediate.com^
 ||syrupsatellite.com^
+||syrupssterope.cyou^
 ||sysmeasuring.net^
 ||sysoutvariola.com^
 ||systemads.net^
@@ -140853,6 +140972,7 @@ browsershots.org#@#.advert_area
 ||syxjimutzlofv.site^
 ||syxknyhlxtlcqh.com^
 ||syyynjvgdbmtj.online^
+||syznnvennrano.site^
 ||syzygaletchers.com^
 ||syzygalsawwort.cfd^
 ||syzygalvervepeculia.cyou^
@@ -140984,7 +141104,6 @@ browsershots.org#@#.advert_area
 ||tallishteucer.cyou^
 ||tallityroma.com^
 ||tallmentally.com^
-||tallowpress.online^
 ||tallthirsty.com^
 ||talonswhanged.com^
 ||talpiddullity.com^
@@ -141524,6 +141643,7 @@ browsershots.org#@#.advert_area
 ||thgdprtfgudrt.site^
 ||thgqdglxj.com^
 ||thhgsjcgqbvgg.site^
+||thhgtzhschkna.site^
 ||thiaminspumous.qpon^
 ||thiasoiquitter.cyou^
 ||thicketsaidwhole.com^
@@ -141552,6 +141672,7 @@ browsershots.org#@#.advert_area
 ||thisiswaldo.com^
 ||thistlyangili.com^
 ||thlghcrxpokrt.online^
+||thnpyvablhpmo.space^
 ||thoeqljwjfmnt.site^
 ||thofthirstie.cfd^
 ||thoinket.com^
@@ -141650,6 +141771,7 @@ browsershots.org#@#.advert_area
 ||tickleinclosetried.com^
 ||tictacfrison.com^
 ||ticvpgxxazpsr.space^
+||ticwizcqzlnzf.space^
 ||tidaltv.com^
 ||tiddqqcojoygc.space^
 ||tide-cdn.lol^
@@ -141708,6 +141830,7 @@ browsershots.org#@#.advert_area
 ||timingrunaway.com^
 ||timneafreet.com^
 ||timot-cvk.info^
+||timotedeededvestees.cyou^
 ||timsef.com^
 ||tinctsespier.cfd^
 ||tineidsreseeds.com^
@@ -141803,6 +141926,7 @@ browsershots.org#@#.advert_area
 ||tjswoufpfcltp.online^
 ||tjtawartfkjpb.site^
 ||tjuiriiscwgnl.space^
+||tjvwhwpwgryfa.website^
 ||tjwrauutwtbdc.online^
 ||tjwsg.com^
 ||tjwveazohmjzd.online^
@@ -142019,6 +142143,7 @@ browsershots.org#@#.advert_area
 ||tompatchesbates.cyou^
 ||tomsntfucsdkm.site^
 ||tomuaalso.com^
+||tonallytarosuncoil.cyou^
 ||tonemedia.com^
 ||tonemesburweed.cyou^
 ||tonicgoverness.com^
@@ -142130,6 +142255,7 @@ browsershots.org#@#.advert_area
 ||touchstronglymuseum.com^
 ||touldjosip.com^
 ||tourbebaryerigor.cfd^
+||touringtrizone.com^
 ||touristbaconwrath.com^
 ||tournamentnoble.com^
 ||tousersepionomissus.cyou^
@@ -142747,6 +142873,7 @@ browsershots.org#@#.advert_area
 ||tuttisgynecol.com^
 ||tuumdollop.com^
 ||tuusjwrgtxigs.space^
+||tuvhcsraolwpa.site^
 ||tuvmwafujkz.in^
 ||tuwgqqcfszwfp.site^
 ||tuwluyglaac.com^
@@ -142892,6 +143019,7 @@ browsershots.org#@#.advert_area
 ||txzwgrlhjgjly.site^
 ||txzylleycallj.site^
 ||tyaxztldkgmmv.website^
+||tybaltberyl.cfd^
 ||tybffeppxwzmm.website^
 ||tybnpgthkcmra.space^
 ||tybrncpqvyncu.space^
@@ -142901,6 +143029,7 @@ browsershots.org#@#.advert_area
 ||tycskiddackgz.website^
 ||tyculoescvwxj.website^
 ||tydblsikrmwdg.site^
+||tydobuvolovide.com^
 ||tyeupgpxarrgq.site^
 ||tyfwdtaynqoss.online^
 ||tygztgfgrcjnz.space^
@@ -143414,6 +143543,7 @@ browsershots.org#@#.advert_area
 ||umisrvofhmysc.site^
 ||umjeuyvrejqbi.website^
 ||umkchjusteppy.site^
+||umkuomkosenzd.space^
 ||umljflgaddcdk.space^
 ||umlwefxsrefxi.site^
 ||umlwjozzjdveq.website^
@@ -143828,6 +143958,7 @@ browsershots.org#@#.advert_area
 ||uoutube.com^
 ||uovhmbxrkndvd.site^
 ||uovvobtfxeekw.site^
+||uowvyldgkonrx.site^
 ||uoydzaom.xyz^
 ||uozbwocqypahe.site^
 ||upaitqexpunnz.online^
@@ -143936,6 +144067,7 @@ browsershots.org#@#.advert_area
 ||uqrvnzrdldmay.space^
 ||uqsbqklhkdyuf.website^
 ||uqtslulxiarcu.website^
+||uqumssrtiwavo.website^
 ||uquuusorusfnd.site^
 ||uqwaeymuxdghe.website^
 ||uqwalfgltohug.com^
@@ -144255,6 +144387,7 @@ browsershots.org#@#.advert_area
 ||uwxtoegtarqfw.online^
 ||uwzwqadqkcjgw.site^
 ||uxahhowennlqf.website^
+||uxaklrzdvjukb.space^
 ||uxbdiplshkupo.online^
 ||uxbxhsetuyykf.space^
 ||uxcjzhltqcgxy.space^
@@ -144321,6 +144454,7 @@ browsershots.org#@#.advert_area
 ||uyzosjiuslcop.online^
 ||uzapgolabdiyl.site^
 ||uzasjoeoqwruj.site^
+||uzaueismolamb.space^
 ||uzawebaho.sbs^
 ||uzbcqefcfints.space^
 ||uzbenafwjkskb.space^
@@ -144653,7 +144787,6 @@ browsershots.org#@#.advert_area
 ||velocitycdn.com^
 ||velvetcairns.com^
 ||velvetdock.com^
-||velvetrill.xyz^
 ||vendagecouthy.rest^
 ||vendigamus.com^
 ||vendisfunli.com^
@@ -144666,6 +144799,7 @@ browsershots.org#@#.advert_area
 ||vengeful-egg.com^
 ||vengefulprior.pro^
 ||vengingtrental.com^
+||veniammiscast.com^
 ||veninedentale.cfd^
 ||venocfzxlropn.store^
 ||ventagedecreebinnite.cyou^
@@ -144707,7 +144841,6 @@ browsershots.org#@#.advert_area
 ||vertigopremium.click^
 ||vertigovitalitywieldable.com^
 ||verutumcohoshcerci.cyou^
-||vervegrid.space^
 ||vervestarkywaifs.cyou^
 ||vervqhmzqyhxa.space^
 ||verwh.com^
@@ -144764,6 +144897,7 @@ browsershots.org#@#.advert_area
 ||vfjoawcligjcs.online^
 ||vfkwbnwrglemo.online^
 ||vfojvcbvfbekp.online^
+||vfovidlmyf.in^
 ||vfsappedbiqsf.site^
 ||vfsjkejgsjhhp.website^
 ||vfsohhefiebqh.site^
@@ -144928,6 +145062,7 @@ browsershots.org#@#.advert_area
 ||vinhuktflbhtz.online^
 ||vinit.cloud^
 ||vinodallowed.rest^
+||vinsdilemmakistful.cyou^
 ||vintagerespectful.com^
 ||violandtested.cfd^
 ||violateserenity.com^
@@ -144989,6 +145124,7 @@ browsershots.org#@#.advert_area
 ||vitragerebut.com^
 ||vitrealtropist.cfd^
 ||vitrialennui.cyou^
+||vitrifymatty.com^
 ||vitrinaarya.click^
 ||vitritewhutter.com^
 ||vitting.org^
@@ -145258,6 +145394,7 @@ browsershots.org#@#.advert_area
 ||vqdqbloehwafw.online^
 ||vqdxejiolkutu.website^
 ||vqegwfgpmnrrc.site^
+||vqeireljfvzlg.online^
 ||vqfdpwwodstou.space^
 ||vqfucijz.com^
 ||vqfyoaemuefsk.store^
@@ -145296,6 +145433,7 @@ browsershots.org#@#.advert_area
 ||vrowswhatnotkermis.cfd^
 ||vrpnfrtnemmbb.space^
 ||vrpzfrirmympb.site^
+||vrsaysyohqnjy.space^
 ||vrsmqepitnwfa.online^
 ||vrssptskkihvn.site^
 ||vrstnadgljwiy.space^
@@ -145392,6 +145530,7 @@ browsershots.org#@#.advert_area
 ||vueffikzsjewx.online^
 ||vuevgiavjbplr.space^
 ||vufskqjnnhnjt.site^
+||vugevonkywhih.space^
 ||vuhcddhaxdpev.website^
 ||vuibdmwyquueg.online^
 ||vuiebktuavkcc.online^
@@ -145603,6 +145742,7 @@ browsershots.org#@#.advert_area
 ||wabsyederly.com^
 ||waceggtwvsqoz.online^
 ||wacimltzklfmg.online^
+||wackenaps.com^
 ||wackercuir.cyou^
 ||wackpaysage.cfd^
 ||wackstoun.cyou^
@@ -145697,6 +145837,7 @@ browsershots.org#@#.advert_area
 ||wapitiemigreebiontic.cyou^
 ||wapitismee.rest^
 ||wapperrattage.com^
+||waqbnxxj.com^
 ||waqool.com^
 ||wardentandourparent.qpon^
 ||wardenvacoufermines.cyou^
@@ -145792,6 +145933,7 @@ browsershots.org#@#.advert_area
 ||wawlingarmpit.cfd^
 ||wawsembira.com^
 ||waxapushlite.com^
+||waxgorcrowblowsy.cfd^
 ||waxgsiqltpeaa.online^
 ||waxnrucuv.in^
 ||wayanatomyunavailable.com^
@@ -145858,6 +146000,7 @@ browsershots.org#@#.advert_area
 ||wcgvbjuyhiljw.website^
 ||wchaeqxweyqph.space^
 ||wchkxmfshhpvc.online^
+||wcjrxcrferwnf.site^
 ||wclpvybetahei.site^
 ||wcmcs.net^
 ||wcnyezkfcccfn.site^
@@ -145879,6 +146022,7 @@ browsershots.org#@#.advert_area
 ||wcwpnipkfluae.space^
 ||wcwxkbakmbtct.space^
 ||wcwysdfmiznik.online^
+||wcxcssdaoryak.site^
 ||wcxgvwihfoimx.site^
 ||wcydtrbulrgob.online^
 ||wcyrikwbxlrbu.space^
@@ -145998,6 +146142,7 @@ browsershots.org#@#.advert_area
 ||weevilypiquet.com^
 ||wefnxcbkgvsku.site^
 ||wegetpaid.net^
+||wegmodcjum.com^
 ||wehboguwartjd.online^
 ||wehcqqqrrnxmd.space^
 ||weheesemis.cfd^
@@ -146045,6 +146190,7 @@ browsershots.org#@#.advert_area
 ||weownthetraffic.com^
 ||weptnastyturmoil.com^
 ||weptseasickrhythm.com^
+||wepynibmkepku.online^
 ||weqeagfolnehx.space^
 ||weqpnxhywvtfd.com^
 ||weqwljotntvxq.online^
@@ -146091,6 +146237,7 @@ browsershots.org#@#.advert_area
 ||wfkrostokosme.space^
 ||wfktgtdck.com^
 ||wfkungbdlgkhf.space^
+||wflloqewksyzl.site^
 ||wfmgreedrggdb.website^
 ||wfnetwork.com^
 ||wfpinwale.com^
@@ -146387,7 +146534,6 @@ browsershots.org#@#.advert_area
 ||wiqwxalxcjmsw.online^
 ||wiragsxauxran.online^
 ||wirebarutees.com^
-||wirecache.io^
 ||wirelessbin.com^
 ||wiretournament.com^
 ||wirrfiocl.in^
@@ -146416,6 +146562,7 @@ browsershots.org#@#.advert_area
 ||wister.biz^
 ||wistfulsynchronizetoys.com^
 ||wistskhulaalea.cyou^
+||wisurajobuliwo.com^
 ||witasix.com^
 ||witchetofter.com^
 ||witchwuddie.com^
@@ -146464,6 +146611,7 @@ browsershots.org#@#.advert_area
 ||wjnvdqkjmphsd.space^
 ||wjopvkcozzxif.online^
 ||wjqernneeknag.space^
+||wjqggghyphwsd.online^
 ||wjrgpoblcwefi.space^
 ||wjtckivks.com^
 ||wjtgwtedzibzu.online^
@@ -146608,6 +146756,7 @@ browsershots.org#@#.advert_area
 ||wnvqeizwbpads.online^
 ||wnvxsbctvedod.online^
 ||wnvzrzzmodfhd.site^
+||wnwgzcqyixnnt.online^
 ||wnwtfmpsmslwi.site^
 ||wnwvv2xjlf8q41oigi51.cfd^
 ||wnxluflnmqxyh.online^
@@ -146994,6 +147143,7 @@ browsershots.org#@#.advert_area
 ||wurvulned.cyou^
 ||wuscedrktaxsh.online^
 ||wusvbivefsvez.site^
+||wutejelazijefy.com^
 ||wuudbopbvctce.online^
 ||wuujae.com^
 ||wuuslqecygzmf.site^
@@ -147426,6 +147576,7 @@ browsershots.org#@#.advert_area
 ||xgsakoxjmdkld.site^
 ||xgupczseyx.com^
 ||xgv6nvb3htofxib39zooggyl7h.cfd^
+||xgvgfmivavdwh.space^
 ||xgvgjcesdrssk.site^
 ||xgvgjgleltbsi.online^
 ||xgwhfyaavzpyp.space^
@@ -147448,6 +147599,7 @@ browsershots.org#@#.advert_area
 ||xhnouqnhyhohr.online^
 ||xhnqhtqrnhurx.site^
 ||xhocykctaigpg.site^
+||xhounownxror.com^
 ||xhowfogabl.com^
 ||xhoxataf.in^
 ||xhpjileqbhzwy.website^
@@ -147505,6 +147657,7 @@ browsershots.org#@#.advert_area
 ||xiumsczf.com^
 ||xivkubru.in^
 ||xivtiwrjgqrpo.website^
+||xiwqumqqyxget.website^
 ||xiwussophvzio.site^
 ||xixvvegwkskns.site^
 ||xiypojikmfgup.website^
@@ -147686,6 +147839,7 @@ browsershots.org#@#.advert_area
 ||xoalt.com^
 ||xoanonpacking.com^
 ||xoaveubcbdpld.com^
+||xobdfruxxwaoi.space^
 ||xodsxvirtuanw.space^
 ||xoeekttjkifhz.online^
 ||xofnqfle.com^
@@ -148273,6 +148427,7 @@ browsershots.org#@#.advert_area
 ||ycxxulehaukaw.website^
 ||ycyxddmy.com^
 ||yczpwjtvggloo.online^
+||ydagiremfyvgc.space^
 ||ydbglhqwywrns.site^
 ||ydcjrqvjveneo.online^
 ||ydduszefhnscz.website^
@@ -148298,6 +148453,7 @@ browsershots.org#@#.advert_area
 ||ydtqgboeaqpbhr.com^
 ||yduxbkmeboovj.website^
 ||ydwekhadydlnz.space^
+||ydwscijgbx.com^
 ||ydyuboloevfpv.space^
 ||ydzfkzrmnqplv.site^
 ||ydzgtvxtyeqzr.site^
@@ -148442,6 +148598,7 @@ browsershots.org#@#.advert_area
 ||yhkribbwbtepp.website^
 ||yhlpwerxrstov.online^
 ||yhlsugkxfnjqq.online^
+||yhmgopdbcfvoa.online^
 ||yhmoqnoouriky.online^
 ||yhnxwhgkqogsi.online^
 ||yhohlymykjtzh.website^
@@ -148609,12 +148766,14 @@ browsershots.org#@#.advert_area
 ||ylzblwispwrsi.online^
 ||ylzgktpchfoot.online^
 ||ym7reenipl9xngnyp.cfd^
+||ymaegxshlehno.site^
 ||ymbitawqzrqcf.online^
 ||ymbrbjxzfdljd.online^
 ||ymdqjgiecsdds.website^
 ||ymehnthakutyfor.com^
 ||ymesagmvlgiuo.website^
 ||ymghkfnajwmpk.space^
+||ymglperfzkuhn.space^
 ||ymgmmlqakrllc.space^
 ||ymhxbjocfccte.com^
 ||ymhzywtdnrsta.site^
@@ -148748,6 +148907,7 @@ browsershots.org#@#.advert_area
 ||youservit.com^
 ||youstarsbuilding.com^
 ||youthesbulbar.com^
+||yowesemanant.click^
 ||yowiespopian.com^
 ||yowlingmiscues.com^
 ||yowsyejcaudph.site^
@@ -149016,6 +149176,7 @@ browsershots.org#@#.advert_area
 ||yxkckeaeq.com^
 ||yxmvtcdlrsvkm.online^
 ||yxncysmbikazm.space^
+||yxnhypxiahsbk.website^
 ||yxnkrmzdmjwwt.site^
 ||yxotplbeomsyt.space^
 ||yxoygmeyhpxnf.site^
@@ -149027,6 +149188,7 @@ browsershots.org#@#.advert_area
 ||yxslciizhhers.website^
 ||yxwjlwthdrxb.com^
 ||yxwwyxmpowqnm.space^
+||yxxbxkbnukofe.space^
 ||yxybprvacrtcx.space^
 ||yxykanwovbzfr.site^
 ||yxzsrazzpbqek.website^
@@ -149163,6 +149325,7 @@ browsershots.org#@#.advert_area
 ||zawveckoocywd.online^
 ||zaxortpispal.in^
 ||zaxxigefrdixn.online^
+||zayvguxyujvni.website^
 ||zayvqbcqlwmpe.site^
 ||zazcbjgbnlcei.site^
 ||zazhiltcxljxj.space^
@@ -149264,6 +149427,7 @@ browsershots.org#@#.advert_area
 ||zeepartners.com^
 ||zefraxigrrwmy.space^
 ||zeguhamyceleuptilts.cfd^
+||zegvgrasjnepz.site^
 ||zeidaesparidsshi.cfd^
 ||zeissmisaim.cyou^
 ||zekneylmdrfud.space^
@@ -149362,6 +149526,7 @@ browsershots.org#@#.advert_area
 ||zgo964pmx5r5kh6f.rest^
 ||zgphpybgswzie.online^
 ||zgplixcxacduz.online^
+||zgqpcsvyzwkrg.space^
 ||zgqvlcljuuzyx.website^
 ||zgryqtatsskdj.website^
 ||zgslxodiumsly.site^
@@ -149574,6 +149739,7 @@ browsershots.org#@#.advert_area
 ||zlnzioxqvzfxp.store^
 ||zlqanhqrtjair.website^
 ||zlrwxkrwslawu.online^
+||zlspqwwigjhlk.space^
 ||zltffvowlssav.com^
 ||zlx.com.br^
 ||zlxygrhsimexp.online^
@@ -149715,6 +149881,7 @@ browsershots.org#@#.advert_area
 ||zovidree.com^
 ||zowcdcnlpcxla.online^
 ||zowjwdmzntmyn.online^
+||zowpbctekuecb.website^
 ||zoxyxrmbk.com^
 ||zoyqmdjtfiddp.site^
 ||zp0o8pii.xyz^
@@ -151890,6 +152057,7 @@ browsershots.org#@#.advert_area
 ||airyfalcon.info^
 ||airygarden.com^
 ||airyorchid.com^
+||alderdesk.site^
 ||aldersnowflake.com^
 ||alertbread.me^
 ||alertcitrus.com^
@@ -151929,6 +152097,7 @@ browsershots.org#@#.advert_area
 ||asterdrizzle.org^
 ||astermountain.com^
 ||asterspace.biz^
+||athwartwhoafat.com^
 ||attiregarden.com^
 ||auroraviolet.biz^
 ||autothrills.com^
@@ -151968,6 +152137,7 @@ browsershots.org#@#.advert_area
 ||bouncymango.com^
 ||bouncyridge.com^
 ||bowlingpish.com^
+||brambleworks.xyz^
 ||branchflame.com^
 ||branchorchid.mobi^
 ||branchwind.org^
@@ -152013,6 +152183,7 @@ browsershots.org#@#.advert_area
 ||carefulbasket.com^
 ||carefulcoffee.info^
 ||carefulcoffee.org^
+||carefulorchid.com^
 ||carefulpearl.com^
 ||carefultiger.com^
 ||carefulwater.com^
@@ -152131,6 +152302,7 @@ browsershots.org#@#.advert_area
 ||eagleblossom.com^
 ||eaglequartz.pro^
 ||easystone.pro^
+||edge-kit.io^
 ||eekcelebrate.com^
 ||efficientbelt.biz^
 ||efficientbelt.pro^
@@ -152153,6 +152325,7 @@ browsershots.org#@#.advert_area
 ||expertcaterers.com^
 ||eyepowers.com^
 ||fabdolls.com^
+||fableport.quest^
 ||fabulousbreeze.com^
 ||fabulousbridge.com^
 ||fabulouscandle.com^
@@ -152164,6 +152337,7 @@ browsershots.org#@#.advert_area
 ||fairpatch.com^
 ||fairpiano.com^
 ||falconcave.com^
+||famousazalea.com^
 ||famousrabbit.com^
 ||fancyaster.mobi^
 ||fancyotter.info^
@@ -152210,11 +152384,13 @@ browsershots.org#@#.advert_area
 ||giftedlemon.com^
 ||gladeriver.pro^
 ||gladlythattoady.com^
+||glintboard.help^
 ||glitterpumps.com^
 ||gloriousacorn.com^
 ||gloriousalder.com^
 ||gloriousberry.info^
 ||gloriousberry.pro^
+||gloriouscarpet.com^
 ||gloriousdenim.pro^
 ||glowinghoney.mobi^
 ||glowingstream.com^
@@ -152275,6 +152451,7 @@ browsershots.org#@#.advert_area
 ||joyousbead.biz^
 ||joyouschalk.com^
 ||joyouscocoa.com^
+||juniperway.xyz^
 ||keenalto.com^
 ||keenlamp.com^
 ||keennight.com^
@@ -152285,6 +152462,7 @@ browsershots.org#@#.advert_area
 ||koalaglade.com^
 ||lakeacorn.mobi^
 ||lakeacorn.pro^
+||lakemoss.info^
 ||larklilac.com^
 ||larkocean.com^
 ||larkthunder.me^
@@ -152294,12 +152472,15 @@ browsershots.org#@#.advert_area
 ||linenstitch.online^
 ||livelycanoe.com^
 ||livelydonut.biz^
+||loadwave.io^
 ||loftilywhup.com^
 ||lovingflag.com^
 ||lovingmelon.biz^
 ||lovingmetal.com^
 ||lovingplant.biz^
 ||lovingwave.biz^
+||luckycactus.pro^
+||lunaform.site^
 ||magicalanswer.com^
 ||magicalcarrot.com^
 ||magicalcocoa.com^
@@ -152311,9 +152492,11 @@ browsershots.org#@#.advert_area
 ||maplecoral.com^
 ||marblemoss.info^
 ||marigoldgarden.biz^
+||marlowdocs.website^
 ||marmotwillow.me^
 ||marmotwillow.org^
 ||marmotwind.com^
+||maturequart.com^
 ||meanwhilelest.com^
 ||mechanicallydrug.com^
 ||mercurymouth.com^
@@ -152328,6 +152511,7 @@ browsershots.org#@#.advert_area
 ||mooseflower.com^
 ||moosemist.com^
 ||mooseviolet.com^
+||mosscore.xyz^
 ||mossnight.com^
 ||mothdesert.com^
 ||motivatenurses.com^
@@ -152355,6 +152539,7 @@ browsershots.org#@#.advert_area
 ||nobleglove.pro^
 ||noisilyinstantly.com^
 ||nopecaptivity.com^
+||nordpane.xyz^
 ||nowrampepic.com^
 ||oncemidst.com^
 ||opencello.me^
@@ -152362,6 +152547,8 @@ browsershots.org#@#.advert_area
 ||ouchwhere.com^
 ||owltulip.com^
 ||pacevice.com^
+||page-kit.io^
+||pagecrate.io^
 ||palespork.com^
 ||pandastorm.info^
 ||parrotflame.com^
@@ -152464,6 +152651,7 @@ browsershots.org#@#.advert_area
 ||shinyalto.me^
 ||shinyalto.mobi^
 ||shinybanjo.pro^
+||shinybead.info^
 ||shinybloom.me^
 ||shinybook.mobi^
 ||shinysail.com^
@@ -152488,6 +152676,7 @@ browsershots.org#@#.advert_area
 ||sobersport.com^
 ||socksince.com^
 ||softbrass.com^
+||softlypacesock.com^
 ||soillilac.com^
 ||solidbead.biz^
 ||solidbead.info^
@@ -152497,9 +152686,11 @@ browsershots.org#@#.advert_area
 ||solidkettle.com^
 ||solidmeadow.biz^
 ||solidmeadow.org^
+||solisnote.study^
 ||spaceaster.com^
 ||sparkbeach.me^
 ||specialbeanie.com^
+||specialflame.mobi^
 ||specialkayak.com^
 ||spherecave.com^
 ||sphereflower.com^
@@ -152535,6 +152726,7 @@ browsershots.org#@#.advert_area
 ||sweetmetal.biz^
 ||sweetradish.biz^
 ||swiftcedarmeadow.com^
+||tallowpress.online^
 ||tamealongpast.com^
 ||terracereads.com^
 ||thankfulbelt.com^
@@ -152583,9 +152775,12 @@ browsershots.org#@#.advert_area
 ||upbeatspring.com^
 ||upwardlywell.com^
 ||usefulblock.com^
+||usefulorchid.com^
 ||usefulotter.com^
 ||usefulscarf.com^
 ||vaguemad.com^
+||velvetrill.xyz^
+||vervegrid.space^
 ||verythekit.com^
 ||videovein.com^
 ||violetbrook.mobi^
@@ -152600,6 +152795,8 @@ browsershots.org#@#.advert_area
 ||walrustrail.com^
 ||walrusviolet.com^
 ||warmbird.mobi^
+||warmflag.me^
+||warmflag.pro^
 ||warmrobin.com^
 ||waterfallalder.com^
 ||waterfallplain.com^
@@ -152612,6 +152809,7 @@ browsershots.org#@#.advert_area
 ||whoboring.com^
 ||whoeverhow.com^
 ||whollyeven.com^
+||wirecache.io^
 ||woodfrost.info^
 ||woodsunset.com^
 ||wootwhenonly.com^
@@ -163306,6 +163504,7 @@ eonline.com##.gallery-rail-sticky-container
 vicnews.com##.gam
 drive.com.au##.gam-ad
 thechainsaw.com##.gam-ad-container
+carsauce.com##.gam-ad-responsive
 invezz.com##.gam-ad-slot
 drive.com.au##.gam-ad-wrapper
 locksmithledger.com,waterworld.com##.gam-slot-builder
@@ -163964,6 +164163,7 @@ websitedown.info##.lftleft
 independent.co.uk##.lfyduH
 esports.op.gg##.lg\:bg-gray-800.lg\:rounded.lg\:p-2
 radio.net##.lg\:h-\[270px\]
+lawcommentary.com##.lg\:h-\[300px\]
 coincheckup.com##.lg\:h-\[90px\]
 axios.com##.lg\:min-h-\[200px\]
 dexerto.com##.lg\:min-h-\[290px\]
@@ -164635,6 +164835,7 @@ diglloyd.com,windinmyface.com##.placementInline
 diglloyd.com,windinmyface.com##.placementTL
 diglloyd.com,windinmyface.com##.placementTR
 hagerty.com##.placements
+lawcommentary.com##.placements-fade-in
 plagiarismtoday.com##.plagi-widget
 planeandpilotmag.com##.plane-article-above-headline
 planeandpilotmag.com##.plane-home-leader-before-content
@@ -166641,6 +166842,7 @@ gpfans.com##[style="margin:10px auto 10px auto; text-align:center; width:100%; o
 emblemsbf.com##[style="margin:10px;background: #f7f7f7;border-radius: 4px;"]
 timesnownews.com##[style="min-height: 181px;"]
 namemc.com##[style="min-height: 238px"]
+carsauce.com##[style="min-height: 250px; height: 250px;"]
 africam.com##[style="min-height: 250px;"]
 waifu2x.net##[style="min-height: 270px; margin: 1em"]
 mydramalist.com##[style="min-height: 600px;"]
@@ -166772,6 +166974,7 @@ bestoftelegram.com##a[href^="/ads/banner_ads?"]
 graphic.com.gh##a[href^="/adverts/"]
 audiobookbay.is##a[href^="/dl-14-days-trial"]
 kickasstorrents.to##a[href^="/download/"]
+csst.at##a[href^="/go/"]
 pcgamestorrents.com##a[href^="/offernf"]
 tehrantimes.com##a[href^="/redirect/ads/"]
 xbox-hq.com##a[href^="banners.php?"]
