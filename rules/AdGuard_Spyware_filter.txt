@@ -633,7 +633,6 @@ biteki.com#$?#.slick-slide > div[id] + script:upward(1) { remove: true; }
 ||nmgassets.com^
 ||bids.ws^
 ||pv-track.venatus.com^
-||cdn.diginetica.net^
 ||adcanvas.com^$third-party
 ||ingest.statdive.com^$third-party
 ||clerk-telemetry.com^
@@ -535283,6 +535282,7 @@ naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '38
 !
 ! NOTE: Specific rules
 !
+||cdn.diginetica.net/fingerprint/
 ||incogni.com/fpomup/
 ||wikily.gg/*/api/event
 ||hisarhospital.com/fdyr/
@@ -541494,6 +541494,11 @@ dreamprogs.net##td[width="88"][height="31"]
 ||ztat.net/*/webtrekk.min.js^
 ||google.com/log?$redirect=nooptext
 ||yandex.ru/clck/click|
+!
+! https://github.com/AdguardTeam/AdguardFilters/issues/250393 - HTTP 500 code by AdGuard CoreLib causes redirection issues
+!#if (adguard_app_windows || adguard_app_mac || adguard_app_android || adguard_app_cli)
+*$redirect-rule=nooptext,xmlhttprequest,domain=shokz.co.kr
+!#endif
 !
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246720
 !#if (!adguard_app_ios && !adguard_ext_android_cb && !adguard_ext_safari)
@@ -550427,7 +550432,9 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||attractionbanana.com^
 ||attractivecap.com^
 ||audioarctic.com^
+||autoanew.com^
 ||autoappearancetraining.com^
+||autoeffort.com^
 ||automaticside.com^
 ||automaticturkey.com^
 ||autoowns.com^
@@ -550786,6 +550793,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||codingunlocked.com^
 ||coffeefire.net^
 ||coffeesidehustle.com^
+||cohesivemind.com^
 ||coldbalance.com^
 ||coldcallpro.com^
 ||coldcrucible.com^
@@ -551018,6 +551026,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||dodgebugs.com^
 ||doeeyeddear.com^
 ||dogcollarfavourbluff.com^
+||doghunter.net^
 ||dollarbouquet.com^
 ||dollardelta.com^
 ||dollarpuzzle.com^
@@ -553282,7 +553291,7 @@ usaa.com#%#//scriptlet('ubo-set-cookie', 'GPC', '1', '', 'reload', '1')
 bolighub.dk#%#//scriptlet('ubo-acs', 'document.getElementsByTagName', 'gtm.js')
 ! chartbeat.js redirect
 ! Admiral
-birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com#%#//scriptlet('ubo-abort-current-inline-script', 'setTimeout', 'succeedscene.com')
+birdsandblooms.com,familyhandyman.com,foxbusiness.com,foxnews.com,krem.com,nbcsports.com,oregonlive.com,rd.com,tasteofhome.com,thefashionspot.com,thehealthy.com,vancouversun.com,variety.com#%#//scriptlet('ubo-abort-current-inline-script', 'setTimeout', 'succeedscene.com')
 tweaktown.com#%#//scriptlet('ubo-acis', 'decodeURI', 'QS02')
 danslescoulisses.com,kiiitv.com,nationalpost.com,news.com.au,sacbee.com#%#//scriptlet('ubo-acs', 'decodeURI', '/Array\.isArray.+?\.unshift|\|pubads|blocker/')
 iphoneincanada.ca#%#//scriptlet('ubo-acs', 'document.createElement', '__apNoHold')
