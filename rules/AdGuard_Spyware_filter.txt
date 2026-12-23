@@ -2193,6 +2193,7 @@ biteki.com#$?#.slick-slide > div[id] + script:upward(1) { remove: true; }
 ||fbthirdpartypixel.com^$third-party
 ||tracking.parte.com^$third-party
 ||permutive.app^$third-party
+||prmutv.co^$third-party
 ||f.sen.seg.br^$third-party
 ||stat-feedot.ru^$third-party
 ||analytics.kkb.com.tr^$third-party
@@ -118642,6 +118643,8 @@ biteki.com#$?#.slick-slide > div[id] + script:upward(1) { remove: true; }
 !
 ! NOTE: Regular rules
 !
+||px.washingtonpost.com^
+||rt.hwupgrade.it^
 ||matomo.5element.by^
 ||snap.licdn.com^
 ||px.srvcs.tumblr.com^
@@ -535275,6 +535278,13 @@ mexc.com#%#//scriptlet('set-local-storage-item', '_yjsu_yjad', '$remove$')
 ||google-analytics.com^$object,redirect=noopjs
 ||googletagmanager.com/gtag/$third-party,object,redirect=noopjs
 !
+! Preventing port scanning
+! TODO: remove aglint directives when https://github.com/AdguardTeam/VscodeAdblockSyntax/issues/160 will be resolved
+! aglint-disable no-invalid-modifiers
+$domain=gettr.com|raycast.com,permissions=loopback-network=()
+$domain=gettr.com|raycast.com,permissions=local-network=()
+! aglint-enable no-invalid-modifiers
+!
 ! https://github.com/AdguardTeam/AdguardFilters/issues/234682#issuecomment-4887914109
 naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.device_sr', '3840x2160', '$.evts[*].nlog_id', 'args', '', 'jsonpath')
 naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '3840x2160', '$.evts[*].nlog_id', 'args', '', 'jsonpath')
@@ -535282,6 +535292,7 @@ naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '38
 !
 ! NOTE: Specific rules
 !
+||ibaotv.com/xhs/c.js^
 ||cdn.diginetica.net/fingerprint/
 ||incogni.com/fpomup/
 ||wikily.gg/*/api/event
@@ -542725,6 +542736,9 @@ $cookie=bf_visit
 ! Bad:  ||monerominer.rocks^$third-party (should be in adservers.txt)
 !
 !
+! nettavisen.no
+||nettavisen.no^$cookie=amedia:fpbid
+||nettavisen.no^$cookie=amedia:visitid
 ! yoursurprise.de
 ||yoursurprise.de^$cookie=ysp_uuid
 ! stuff.co.nz
@@ -550437,6 +550451,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||autoeffort.com^
 ||automaticside.com^
 ||automaticturkey.com^
+||autoooze.com^
 ||autoowns.com^
 ||availablerest.com^
 ||avalonalbum.com^
@@ -551154,6 +551169,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||executeknowledge.com^
 ||exhibitsneeze.com^
 ||existholistic.com^
+||existingwell.com^
 ||exitblocked.com^
 ||expansioneggnog.com^
 ||expertfang.com^
@@ -551163,6 +551179,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||extraliner.com^
 ||extralocker.com^
 ||extramonies.com^
+||extrataco.com^
 ||exuberantedge.com^
 ||fabcharting.com^
 ||fabledglory.com^
@@ -551219,6 +551236,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||feralfop.com^
 ||fewjuice.com^
 ||fewkittens.com^
+||fictioncoop.com^
 ||fieldconfig.com^
 ||figsprotein.com^
 ||figurehunter.net^
@@ -551282,6 +551300,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||flutteringfireman.com^
 ||fluxdecor.com^
 ||flyflightstar.com^
+||flyrighttees.com^
 ||flystranger.com^
 ||flysupercars.com^
 ||flyyoung.net^
@@ -551323,6 +551342,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||friedone.com^
 ||friendlycrayon.com^
 ||friendlyfold.com^
+||friendlylook.com^
 ||frogator.com^
 ||fronttoad.com^
 ||frozekitchen.com^
@@ -553204,6 +553224,7 @@ kizi.com#%#window.google_trackConversion = function() {};
 ||wordchip.com^
 ||wordsthatfit.com^
 ||workhorsefunds.com^
+||workingeagle.com^
 ||workoperation.com^
 ||workplacelight.com^
 ||workwithdrones.com^
