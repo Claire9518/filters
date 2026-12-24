@@ -30305,9 +30305,13 @@ sport-express.ru,pikabu.ru##iframe[src^="https://autofill.yandex.ru/suggest?"]
 !
 ! SECTION: Popups - Regular rules
 !
+kudyletyt.com##.promo-scrim
 synthid.com#%#//scriptlet('trusted-click-element', 'div.cdk-overlay-container .mdc-dialog__actions > button.mdc-button.agree-btn')
 alodokter.com##link-button-corona-mobile
 alodokter.com##link-button-corona
+m.alphasquare.co.kr###warp-content-Symbol\(PromotionPopup\)
+alphasquare.co.kr##.warp-modal:has(.promotion-popup-modal)
+alphasquare.co.kr#$#body { overflow: auto !important; }
 g5.com##.takeover
 kamigame.jp###daily_gacha_banner
 ok.ru##.auth_login_banner_auth-login-banner
@@ -38995,6 +38999,7 @@ labs.google.com#@##google-hats-survey
 ||push.ueep.com^
 ||push.webandname.com^$third-party
 ||push.world^$third-party
+||push.yayim.org^$third-party
 ||push4site.com^$third-party
 ||pushalert.co^$third-party
 ||pushall.ru/widget.php$third-party
@@ -39124,6 +39129,7 @@ macwelt.de,pcwelt.de#%#//scriptlet("set-constant", "firebase.messaging", "noopFu
 !
 ! SECTION: Push notifications - Regular rules
 !
+valyuta.az##.altumcode-66pusher-widget
 verbraucherschutz.com###push-subscription-box
 ||nubiapage.com/push-sdk/
 shiftdelete.net##.sd-push
@@ -51527,6 +51533,7 @@ jp,com##.header__banner[href="https://apps.apple.com/jp/app/fanmily/id1485686155
 !
 ! SECTION: Mobile apps - Regular rules
 !
+kudyletyt.com##.promo-scrim
 ! ##body .smartbanner
 rxgo.com,alfastrah.ru,turkishairlines.com,atmos-tokyo.com,radarbox.com,ciceksepeti.com,rabota.by,temp-mail.org,ortobom.com.br,dicionarioinformal.com.br,5-fifth.com,news.sky.com,chat.babel.com,getwordly.com,school-turnup.com,naked-science.ru,vod.tvp.pl,tvn24.pl,m.lamoda.ru,lkfl2.nalog.ru,kocailem.com,dartworld.shopgate.com,m.alles10euro.de,dodopizza.ru,allo.ua,tempo.co,beymen.com,tvnmeteo.tvn24.pl,outsidetv.com,golfchannel.com,sportsnet.ca,euronews.com,pkobp.pl,tesco.hu,prima.hu,immobilienscout24.de,lcwaikiki.com,m.sigrun-woehr.com,transfermarkt.de,fragfinn.de,hh.ru,eraffe24.de,infranken.de,m.computeruniverse.net,m.emp.de,meduza.io##body .smartbanner
 !
@@ -56139,9 +56146,12 @@ m.tokopedia.com#$#div[data-testid="divOverlay"] { display: none!important; }
 ! causes some issues: https://github.com/AdguardTeam/AdguardForMac/issues/550
 ~odaibako.net,~lineup.withgoogle.com,~vert.sh,~search.brave.com,~status.im,~lafenice.io,~kurer-sreda.ru,~chorki.com,~zattoo.com,~zaycev.net,~hitta.se,~mail.ru,~facebook.com,~instagram.com,~drive.google.com$$link[rel="manifest"]
 !
+||features.hotokami.jp/subscription/embed/app_cta/post.html
+hotokami.jp##div.bottom-0[data-app-cta-sheet-target="sheet"]
 nettavisen.no#$#html.smartbanner-show { margin-top: 0 !important; }
 nettavisen.no#$#smart-banner { display: none !important; }
 startpage.com##aside[data-testid="mobile-web-app-promo"]
+m.alphasquare.co.kr###warp-content-Symbol\(AppDownloadPopup\)
 alodokter.com##.burger-menu-download-cta-container
 alodokter.com###footerMobile
 kamigame.jp##.store-dl-navigation--header
@@ -56642,7 +56652,7 @@ indianexpress.com##.Read.in.App.icon
 finanztip.de##.app-install-promo
 indeed.com#%#//scriptlet('set-cookie', 'hideResumeCreationModal', '1')
 fanfictionero.com,fic.fan,ficbook.net#%#//scriptlet('trusted-set-local-storage-item', 'android-install-modal-skipped-until', '99999999999999')
-fanfictionero.com,fic.fan,ficbook.net##.android-smart-banner
+hotokami.jp,fanfictionero.com,fic.fan,ficbook.net##.android-smart-banner
 livesoccertv.com##div[style]:has(> a[href^="https://play.google.com/store/apps/details?id=com.livesoccertv"])
 online.enerjisa.com.tr#$#html { margin-top: 0 !important; }
 m.yelp.*##div[class]:has(> div[class^="overlay-wrapper"] > a[data-testid="pitch-link"][href^="https://www.yelp.com/search?"])
@@ -61468,6 +61478,9 @@ euromaidanpress.com##aside[class^="ep-xgift"]
 euromaidanpress.com##.ep-xmas-note
 duck.ai##main[style^="--dc-layout-reserved-height: 0px;"] > section > div[class]:has(> div[aria-live="polite"]) > div[class][style="--duckai-scrollbar-gutter-width: 0px;"]
 greatandhra.com##div[aria-label="Homepage promo"]
+alphasquare.co.kr##.promotion-banner
+alphasquare.co.kr##.portfolio-unfolded__promotion-wrapper
+alphasquare.co.kr##.soft-banner-layout
 wikily.gg##.wiki-ad-frame
 hirify.me##[class*="plus-banner"]
 higgsfield.ai###header-promotion
@@ -71646,6 +71659,7 @@ full-count.jp#?#section > div.c-heading:has(> p.c-heading__en:contains(RECOMMEND
 ||comm100.com^$third-party
 /livechat.ashx?siteId=$script,third-party
 !
+||azureedge.net/livechatwidget/scripts/LiveChatBootstrapper.js
 ||sidetalk.ai^$third-party
 ||loader.paistry.tech^$third-party
 ||cdn.aichat24.ru^$third-party
